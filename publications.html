@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications — Alex Doboli, Ph.D.</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c; --navy-mid: #1a3158; --accent: #8b0000;
+    --gold: #c9a84c; --cream: #faf8f5; --white: #ffffff;
+    --text: #1a1a2a; --text-mid: #444460; --text-light: #888899;
+    --border: #e0dbd4; --section-bg: #f4f1ec;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family: "Inter", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(13,31,60,0.97); backdrop-filter: blur(12px);
+    height: 58px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { font-family:"EB Garamond",serif; font-size:1.05rem; color:white !important; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display:flex; gap:1.8rem; list-style:none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65); text-decoration:none; font-size:0.78rem;
+    font-weight:500; letter-spacing:0.07em; text-transform:uppercase; transition:color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links li { all: unset; display: flex; align-items: center; }
+
+  /* PAGE HERO */
+  .page-hero {
+    background: var(--navy); padding: 5rem 2rem 3rem;
+    text-align: center; margin-top: 58px;
+    border-bottom: 3px solid var(--accent);
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content:""; position:absolute; top:-150px; right:-100px;
+    width:400px; height:400px;
+    background: radial-gradient(circle, rgba(139,0,0,0.12) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .page-hero-label {
+    font-family:"JetBrains Mono",monospace; font-size:0.7rem;
+    letter-spacing:0.15em; text-transform:uppercase;
+    color: var(--gold); margin-bottom:0.5rem;
+  }
+  .page-hero h1 {
+    font-family:"EB Garamond",serif; font-size:clamp(2rem,4vw,3rem);
+    color:white; line-height:1.2; margin-bottom:0.6rem;
+  }
+  .page-hero p { color:rgba(255,255,255,0.5); font-size:0.9rem; max-width:600px; margin:0 auto; }
+  .back-link {
+    display:inline-flex; align-items:center; gap:0.4rem;
+    margin-top:1.5rem; color:var(--gold); text-decoration:none;
+    font-size:0.82rem; font-weight:500;
+  }
+  .back-link:hover { text-decoration:underline; }
+
+  /* CONTENT */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+  .main-content { padding: 3rem 0 5rem; }
+
+  /* Section headers from original */
+  .section-header {
+    font-family: "EB Garamond", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  /* List items */
+  .main-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-content li {
+    padding: 0.8rem 1.2rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    transition: all 0.2s;
+  }
+  .main-content li:hover {
+    box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+    border-left-color: var(--navy);
+  }
+  .main-content li p { margin: 0; }
+
+  /* Highlight A. Doboli */
+  .doboli { color: var(--accent); font-weight: 700; }
+
+  /* Links */
+  a { color: var(--navy-mid); }
+  a:hover { color: var(--accent); }
+
+  /* Scholar button */
+  .scholar-btn {
+    display: inline-flex; align-items:center; gap:0.5rem;
+    padding: 0.7rem 1.6rem; background: var(--navy); color:white;
+    border-radius: 8px; text-decoration:none; font-size:0.88rem;
+    font-weight:600; transition:all 0.2s;
+  }
+  .scholar-btn:hover { background:var(--navy-mid); color:white; transform:translateY(-2px); }
+
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center; padding:1.5rem;
+    color: rgba(255,255,255,0.25); font-size:0.78rem;
+  }
+
+  #home{
+	text-decoration:none;
+  }
+
+  @media (max-width:900px) { .nav-links { display:none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a id="home" href="index.html" class="nav-logo">Alex <span>Doboli</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#research">Research</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="index.html#teaching">Teaching</a></li>
+    <li><a href="index.html#service">Professional Service</a></li>
+    <li><a href="index.html#lab">Lab</a></li>
+    <li><a href="presentations.html">Talks</a></li>
+    <li><a href="readings.html">Readings</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-label">Complete Academic Record</div>
+  <h1>List of Publications</h1>
+  <p>170+ peer-reviewed publications spanning books, book chapters, journal papers, and conference papers.</p>
+  <a href="index.html" class="back-link">← Back to Homepage</a>
+</div>
+
+<div class="container main-content">
+
+
+&nbsp;<b> </b>
+<div class="section-header">Books</div>
+<ul>
+<li>
+	<p>1) <span class="doboli">A. Doboli</span>, E. Currie, "<i>Introduction to Mixed-Signal Embedded Design</i>", 
+Springer, 2010, ISBN: 978-1-4419-7445-7, (a previous version also published by The Cypress University Alliance, 
+2008, ISBN: 978-0-9814679-0-0 and available online at
+	<a href="http://www.cypress.com/cua/">www.cypress.com/cua/</a>).
+	<a href="http://www.ece.sunysb.edu/~adoboli/BOOK/textbook.htm">Website for 
+	the textbook</a>.</p></li>
+<li>
+	<p>2) D. Van Ess, E. Currie, <span class="doboli">A. Doboli</span>, "<i>Laboratory Manual for Introduction to Mixed-Signal Embedded Design</i>", 
+ISBN: 978-0-9814679-1-7, 2008 (available online at
+	<a href="http://www.cypress.com/cua/">www.cypress.com/cua/</a>).
+	</p></li>
+</ul>
+
+<div class="section-header">Book Chapters</div>
+<ul>
+<li>
+	<p>1) <span class="doboli">A. Doboli</span>, C. D'Agostino, ``Modern Algorithmic Trends in Analog Circuit Modeling'', Invited book chapter, in G. Dundar (editor), ``Modelling Methodologies in Analogue Integrated Circuit Design'', Institution of Engineering &amp; Technology (IET), 2020.
+
+</p></li>
+<li>
+	<p>2) X. Liu, H. Li, <span class="doboli">A. Doboli</span>, S. Doboli, ``Modeling and Extraction of Insight Information on the Evolution of Community-Level, Creative Problem Solving'', in P. Paulus and B. A. Nijstad (editors), In ``The Oxford Handbook of Group Creativity and Innovation'', The Oxford University Press, May 2019.
+</p></li>
+<li>
+	<p>3) F. Jiao, S. Montano, C. Ferent, <span class="doboli">A. Doboli</span>, ``<i>I-Flows: A Novel Approach to Computational Intelligence for Analog Circuit Design Automation Through Symbolic Data Mining and Knowledge-Intensive Reasoning</i>'', 
+book chapter, in M. Fakhfakh, E. Tlelo-Cuautle, P. Siarry (editors), ``Computational Intelligence in Analog and Mixed-Signal (AMS) and Radio-Frequency (RF) Circuit Design'', Springer, 2015.
+</p></li>
+<li>
+<p>4) C. Ferent, <span class="doboli">A. Doboli</span>, 
+<i>``Improving Design Feature Reuse in Analog Circuit Design through Topological-Symbolic Comparison and Entropy-based Classification''</i>, in M. Fakhfakh, E. Tlelo-Cuautle, R. Castro-Lopez, ``Analog/RF and Mixed-Signal Circuit Systematic Design'', Springer, 2013.
+</p></li>
+<li>
+	<p>5) P. Eles, K. Kuchcinski, Z. Peng, <span class="doboli">A. Doboli</span>, P. Pop, "<i>Scheduling of Conditional Process Graphs for the Synthesis of Embedded Systems</i>", in <em>Design, Automation, and Test in Europe: The Most Influential Papers of 10 Years DATE</em>, edited by Rudy Lauwereins and Jan Madsen, Springer, New York, NY, ISBN 978-1-4020-6487-6, March 2008.
+	</p></li>
+<li>
+	<p>6) H. Tang, H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Towards High-Level Synthesis of Analog and Mixed-Signal Systems from VHDL-AMS Specifications - A Case Study for a Sigma-Delta Analog-Digital Converter</i>", in C. Grimm, editor, "Languages for System Specification and Verification", Kluwer, 2004, pp. 201-216.
+	</p></li>
+<li>
+	<p>7) <span class="doboli">A. Doboli</span>, R. Vemuri, "<i>A Decomposition-based Symbolic Analysis Method for Analog Synthesis from Behavioral Specifications</i>", in ``VLSI: Systems on a Chip'', editors: L. M. Silveira, S. Devadas, R. Reis, Kluwer, 1999, pp. 305-317.
+	</p></li>
+</ul>
+<hr>
+
+<div class="section-header">Journal Papers and Papers in Periodicals</div>
+<ul><li>
+	<p>1) <span class="doboli">A. Doboli</span>, "<i>A Formalisation of a VHDL Subset</i>", Scientific Bulletin of ``Politehnica'' University Timisoara, Transactions on Automatic Control and Computer Science, Vol. 39 (53), No. 1, 1994.
+	<br>&nbsp;
+</p></li>
+<li>
+	<p>2) <span class="doboli">A. Doboli</span>, P. Eles, "<i>Software Generation in a Hardware/Software Co-Synthesis Environment"</i>, Scientific Bulletin of "Politehnica" University, Transactions on Automatic Control and Computer Science, Vol. 41 (55), No. 1, 1996.</p></li>
+<li>
+	<p>3) P. Eles, K. Kuchcinski, Z. Peng, <span class="doboli">A. Doboli</span>,
+"<i>Post-synthesis back-annotation of timing information in behavioral VHDL</i>", Journal
+of Systems Architecture, Elsevier, 42, 1996/1997, pp.725-741.
+</p></li>
+<li>
+	<p>4) P. Eles, K. Kuchcinski, Z. Peng, <span class="doboli">A. Doboli</span>,
+"<i>System Level Hardware/Software Partitioning Based on Simulated Annealing and Tabu Search</i>", Design
+Automation for Embedded Systems, 2, Kluwer Academic Publishers, 1997, pp.5-32.</p></li>
+<li>
+	<p>5) P. Eles, <span class="doboli">A. Doboli</span>, P. Pop, Z. Peng,
+"<i>Scheduling with Buss Access Optimization for Distributed Embedded Systems</i>",&nbsp; 
+IEEE Transactions on VLSI Systems, Vol. 8, No. 5, pp. 472-491, October 2000.</p></li>
+<li>
+	<p>6) <span class="doboli">A. Doboli</span>, R. Vemuri, "<i>A Regularity-based Hierarchical Symbolic Analysis Method for Large-scale Analog Networks",</i> IEEE Transactions on Circuits &amp; Systems II, Vol. 48, No 11, pp. 1054-1067, November 2001.</p></li>
+<li>
+	<p>7) <span class="doboli">A. Doboli</span>, R. Vemuri, "<i>Behavioral Modeling for High-Level Synthesis of Analog and Mixed-Signal Systems from VHDL-AMS</i>", IEEE Transactions on CADICS, Vol. 22, No. 11, 2003, pp. 1504-1520.</p></li>
+<li>
+	<p>8) <span class="doboli">A. Doboli</span>, R. Vemuri, "<i>Exploration-Based High-Level Synthesis of Linear Analog
+Systems Operating at Low/Medium Frequencies</i>", IEEE Transactions on CAD of Integrated Circuits and Systems, Vol. 22, No. 11 2003, pp. 1556-1568.</p></li>
+<li>
+	<p>9) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>Pruning-based Synthesis of Flat and Hierarchical Bus Architectures for SoC in Deep Submicron Technologies</i>", International Journal on Embedded Computing, Vol. 1, 2004.</p></li>
+<li>
+	<p>10) <span class="doboli">A. Doboli</span>, N. Dhanwada, A. Nunez, R. Vemuri, "<i>A Library-Based Approach to Synthesis of Analog Systems from VHDL-AMS Specifications</i>", ACM Transactions on Design Automation, Vol. 9, Issue 2, pp. 238-271, April 2004.</p></li>
+<li>
+	<p>11) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>A Nonlinear Programming based Methodology for Combined Core Placement and Bus Synthesis under Time, Area and Energy Consumption Constraints"</i>, Scientific Bulletin of "Politehnica" University, Transactions on Automatic Control and Computer Science, Vol. 49 (63), No. 4, pp. 27-32, 2004. 
+	</p></li>
+<li>
+	<p>12) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>Layout Conscious Approach and Bus Architecture Synthesis for Hardware-Software Co-Design of Systems on Chip Optimized for Speed"</i>, IEEE Transactions on VLSI Systems, Vol. 13, No. 5, May 2005, pp. 525-538.</p></li>
+<li>
+	<p>13) N. Dhanwada, <span class="doboli">A. Doboli</span>, A. Nunez, R. Vemuri, <i>"Hierarchical Constraint Transformation based on Genetic Optimization for Analog System Synthesis"</i>, Integration the VLSI Journal, Elsevier, Vol. 39, No. 3, pp. 267-290, 2006. 
+	</p></li>
+<li>
+	<p>14) H. Tang, <span class="doboli">A. Doboli</span>, "<i>High-Level Synthesis of Delta-Sigma Modulators Optimized for Complexity, Sensitivity and Power Consumption"</i>, IEEE Transactions on CAD of Integrated Circuits and Systems, Vol. 25, No. 3, pp. 597-607, March 2006.</p></li>
+<li>
+	<p>15) H. Tang, H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Refinement based Synthesis of Continuous-Time Analog Filters Through Successive Domain Pruning, Plateau Search and Adaptive Sampling"</i>, IEEE Transactions on CAD of Integrated Circuits and Systems, Vol. 25, No. 8, pp. 1421-1440, August 2006. 
+	</p></li>
+<li>
+	<p>16) S. Kallakuri, <span class="doboli">A. Doboli</span>, S. Doboli, "<i>Applying Stochastic Modeling to Bus
+Arbitration for Network-on-Chip Systems</i>", Integration the VLSI Journal, Elsevier, Special issue on System-On-Chip: Design and Test, Vol. 40, Issue 2, pp. 183-191, February 2007.
+    </p></li>
+<li>
+	<p>17) S. Kallakuri, <span class="doboli">A. Doboli</span>, "<i>Customization of Arbitration Policies and Buffer Space Distribution using Continuous Time Markov Decision Processes</i>", IEEE Transaction on VLSI, Vol. 15, No. 2, February 2007.</p></li>
+<li>
+	<p>18) Y. Wei, H. Tang, <span class="doboli">A. Doboli</span>, "<i>DATE06: Systematic Methodology for Designing Reconfigurable Delta Sigma Modulator Topologies for Multimode Communication Systems</i>", IEEE Transactions on CADICS, Invited Paper, Vol. 26, No. 3, pp. 480-496, March 2007.</p></li>
+<li>
+	<p>19) H. Zhang, S. Doboli, H. Tang, <span class="doboli">A. Doboli</span>, "<i>Compiled Code Simulation of Analog and Mixed-Signal Systems Using Piecewise Linear Modeling of Nonlinear Parameters</i>", Integration the VLSI Journal, Elsevier, Vol. 40, No. 3, pp. 193-209, 2007.</p></li>
+<li>
+	<p>20) Y. Wei, <span class="doboli">A. Doboli</span>, "<i>Structural Macromodeling of Analog Circuits through Model Decoupling and Transformation</i>", IEEE Transactions on CADICS, 
+	Vol. 27, No. 4, April 2008.</p></li>
+<li>
+	<p>21) H. Zhang, <span class="doboli">A. Doboli</span>, "<i>A Scalable Sigma-Space Based Methodology for Modeling Process Parameter Variations in Analog Circuits</i>", Microelectronics Journal, Elsevier, 39(12), 2008, pp. 1785-1796.</p></li>
+<li>
+	<p>22) Y. Wei, <span class="doboli">A. Doboli</span>, "<i>Reconfigurable DeltaSigma Modulator Topology Design through 
+      Hierarchical Mapping and Constraint Transformation</i>", Integration the VLSI Journal, Vol. 42, Issue 2, Feb 2009.</p></li>
+<li>
+    <p>23) M. Wang, V. Subramanian, <span class="doboli">A. Doboli</span>, D. Pescaru, D. Curiac, C. Istin, "Towards a Model and 
+      Specification for Visual Programming of Massively Distributed Embedded Systems", Sensors and Transducers Journal, Vol. 5, March 2009, pp. 69-85.</p></li>
+<li>
+	<p>24) C. Ferent, <span class="doboli">A. Doboli</span>, "<i>Measuring the Uniqueness and Variety of Analog 
+	Circuit Design Features</i>", Integration, the VLSI Journal, Vol. 44, No. 1, January 2011, pp. 39-50.
+	</p></li>
+<li>
+	<p>25) I. Codruta, D. Pescaru, <span class="doboli">A. Doboli</span>, ``<i>Stochastic Model-based Heuristics for 
+	Fast Field of View Loss Recovery for Urban Traffic Management Through Networks of Video Cameras</i>'', 
+	IEEE Transactions on Intelligent Traffic Systems, Vol. 12, No. 3, September 2011, pp. 895-908.
+</p></li>
+<li>
+	<p>26) A. Umbarkar, V. Subramanian, <span class="doboli">A. Doboli</span>, "<i>Low-Cost Sound-based Localization using Programmable Mixed-Signal Systems-on-Chip</i>", 
+	Microelectronics Journal, Vol. 42, No. 2, February 2011, pp. 382-395.
+	</p></li>
+<li>
+	<p>27) V. Subramanian, M. Gilberti, <span class="doboli">A. Doboli</span>, D. Pescaru, 
+	"<i>A Goal-Oriented Programming Framework for Grid Sensor Networks with Reconfigurable Embedded Nodes</i>", 
+	ACM Transactions on Embedded Systems, 11(4), 2012.
+	</p></li>
+<li>
+	<p>28) C. Ferent, <span class="doboli">A. Doboli</span>, 
+	``<i>Symbolic Matching and Constraint Generation for Systematic Comparison of Analog Circuits</i>", 
+	IEEE Transactions on CADICS, 32(4), 2013, pp. 616-629.
+</p></li>
+<li>
+	<p>29) C. Ferent, <span class="doboli">A. Doboli</span>, 
+	``<i>An Axiomatic Model for Concept Structure Description and Its Application to Circuit Design</i>", 
+	Knowledge-based Systems, Elsevier, Feb. 2013.
+	</p></li>
+<li>
+<p>30) C. Ferent, <span class="doboli">A. Doboli</span>, 
+``<i>Analog Circuit Design Space Description based on Ordered Clustering of Feature Uniqueness and Similarity</i>'', Integration, the VLSI Journal, Elsevier, accepted for publication, August 2013.
+</p></li>
+<li>
+    <p>31) A. Umbarkar, V. Subramanian, <span class="doboli">A. Doboli</span>, S. Doboli, ``<i>Two Experimental Studies on Creative Concept Combinations in Modular Design of Electronic Embedded Systems</i>'', Design Studies, Elsevier, 35,
+2014, pp. 80-109.
+</p></li>
+<li>
+	<p>32) <span class="doboli">A. Doboli</span>, A. Umbarkar,
+	``<i>The Role of Precedents in Increasing Creativity during Iterative Design of Electronic Embedded Systems
+</i>'', Design Studies, Elsevier, accepted for publication, January 2014.</p></li>
+<li>
+<p>33) A. Umbarkar, V. Subramanian, <span class="doboli">A. Doboli</span>, ``<i>Linear Programming-based Optimization for Robust Data Modeling in a Distributed Sensing Platform</i>'', IEEE Transactions on CADICS, accepted, May 2014.
+</p></li>
+<li>
+	<p>34) F. Jiao, S. Montano, C. Ferent, <span class="doboli">A. Doboli</span>, S. Doboli, ``<i>Analog Circuit Design Knowledge Mining: Discovering Topological Similarities and Uncovering Design Reasoning Strategies"</i>'', IEEE Transactions on CADICS, 34(7), 2015.
+</p></li>
+<li>
+<p>35) <span class="doboli">A. Doboli</span>, A. Umbarkar, S. Doboli, J. Betz, ``<i>Modeling Semantic Knowledge Structures for Creative Problem Solving: Studies on Expressing Concepts, Categories, Associations, Goals and Context.</i>'', Knowledge-based Systems, 78, Kluwer, pp. 34-50, 2015.
+</p></li>
+<li>
+<p>36) F. Jiao, <span class="doboli">A. Doboli</span>, ''<i>Causal Reasoning Mining Approach to Analog Circuit Verification</i>'', Integration, the VLSI Journal, 55, pp. 376-383, Sept. 2016.
+</p></li>
+<li>
+<p>37) H. Li, F. Jiao, <span class="doboli">A. Doboli</span>, ``<i>Modeling and Extraction of Causal Information in Analog Circuits</i>'', IEEE Transactions on CADICS, 37(10), 1915-1928, 2018.
+</p></li>
+<li>
+<p>38) H. Li, X. Liu, F. Jiao, <span class="doboli">A. Doboli</span>, S. Doboli, ``<i>InnovA: A Cognitive Architecture for Computational Innovation through Robust Divergence and Its Application for Analog Circuit Design</i>'', IEEE Transactions on CADICS, 37(10), 1943-1956, 2018.
+</p></li>
+<li>
+<p>39) X. Liu, <span class="doboli">A. Doboli</span>, S. Doboli, 
+``<i>BottomUp Modeling of Design Knowledge Evolution: Application to Circuit Design Community Characterization</i>'', IEEE Transactions on Computational Social Systems,
+vol. 8, no. 3, 689-703, June 2021.
+</p></li>
+<li>
+<p>40) <span class="doboli">A. Doboli</span>, S. Doboli, 
+``<i>A novel agent-based, evolutionary model for expressing the dynamics of creative open-problem solving in small groups</i>'', Applied Intelligence,51, 2094-2127, 2021.
+</p></li>
+<li><p>41) C. Curiac, <span class="doboli">A. Doboli</span>, ``Combining Informetrics and Trend Analysis to Understand Past and Current Directions in Electronic Design Automation'', Scientometrics, Springer, August 2022, DOI: 10.1007/s11192-022-04481-9.</p></li>
+<li><p>42) C. Curiac, <span class="doboli">A. Doboli</span>, D. Curiac, ``Co-occurrence-Based Double Thresholding Method for Research Topic Identification'', Mathematics, MDPI, May 2022.
+</p></li>
+<li><p>
+43) X. Liu, <span class="doboli">A., Doboli</span>, S., Doboli, ``Understanding the Significance of Mid-Tier Research Teams in Idea Flow through a Community'', IEEE Transactions on Computational Social Systems, Oct. 2022.</p></li></ul>
+
+<p></p>
+<hr align="justify">
+<div class="section-header">Peer-Reviewed Conference Papers</div>
+
+<div class="section-header">
+Cyber-Social Systems</div>
+<ul><li>
+<p>1) X. Liu, <span class="doboli">A. Doboli</span>, F. Ye, 
+``<i>Optimized Local Control Strategy for Voice-based
+Interaction-tracking Badges for Social Applications</i>'', ICCD Conference, Oct. 2015.</p></li>
+<li><p>2) R. Duke and <span class="doboli">A. Doboli</span>, ``<i>diaLogic: Interaction-Focused Speaker Diarization</i>'', IEEE International Systems Conference (SysCon), 2021, pp. 1-8.</p></li>
+<li><p>3) <span class="doboli">A. Doboli</span>, S. Doboli, R. Duke, S. Hong, W. Tang, ``<i>Dynamic Diagnosis of the Progress and Shortcomings of Student Learning using Machine Learning based on Cognitive, Social, and Emotional Features</i>'', arXiv.org, 2204.13989, http://arxiv.org/abs/2204.13989, May 2022.</p></li>
+<li><p>4) R. Duke, <span class="doboli">A. Doboli</span>, ``Top-down Approach to Solving Speaker Diarization Errors in diaLogic System'', IEEE International Symposium on Smart Electronic Systems (iSES), Dec. 2022.
+</p></li>
+<li><p>
+5) <span class="doboli">A. Doboli</span>, ``Towards Insightful Automated Dialog for Therapy through Top-down/Bottom-up Response Generation'', IEEE International Symposium on Smart Electronic Systems (iSES), Dec. 2022.</p></li></ul>
+
+<div class="section-header">Computational Modeling of Human Creativity and Reasoning</div>
+<ul><li>
+    <p>1) <span class="doboli">A. Doboli</span>, S. Doboli, ``Dual-Process Architecture for Reasoning in Design Innovation Problems'', IJCNN Conference, Dallas, TX 2013.
+</p></li>
+<li>
+    <p>2) S. Doboli, M. Jacques, A. Minai, P. Paulus, R. Korde and 	<span class="doboli">A. Doboli</span>,``Modeling the effect of hint timing on the idea generation process'', IJCNN Conference, Dallas, TX 2013.
+</p></li>
+<li>
+    <p>3) <span class="doboli">A. Doboli</span> and S. Doboli, ``<i>Iflows: A novel simulation model for predicting the effectiveness of a research community</i>'', IEEE Symposium on Computational Intelligence, Cognitive Algorithms, Mind, and Brain (CCMB), 2014, pp. 71-78.</p></li>
+<li>
+    <p>4) S. Doboli, F. Zhao and <span class="doboli">A. Doboli</span>, ``<i>New measures for evaluating creativity in scientific publications</i>'', arXiv preprint arXiv:1406.7582, 2014.</p></li>
+<li>
+    <p>5) <span class="doboli">A. Doboli</span>, S. Doboli, ``A Novel Simulation Model for Predicting the Effectiveness of a Research Community'', IEEE SSCI Conference, Orlando, FL 2014.
+</p></li>
+<li>
+    <p> 6) A. Hensley, <span class="doboli">A. Doboli</span>, S. Doboli, ``<i>Joint Label Propagation</i>'', IJCNN Conference, 2015.</p></li>
+<li>
+    <p>7) S. Doboli, J. Kenworthy, P. Paulus, A. Minai, and <span class="doboli">A. Doboli</span>, ``<i>A cognitive inspired method for assessing novelty of short-text idea</i>'', IEEE Joint Conference on Neural Networks (IJCNN), 2020.</p></li>
+<li>
+    <p>8) <span class="doboli">A. Doboli</span>, S. Doboli, ``<i>A Novel Learning and Response Generating Agent-based Model for Symbolic - Numeric Knowledge Modeling and Combination</i>'', IEEE Symposium Series on Computational Intelligence, September 2021.</p></li>
+<li><p>9) R. Duke, <span class="doboli">A. Doboli</span>, ``Applications of diaLogic System in Individual and Team-based Problem-Solving Applications'', IEEE International Symposium on Smart Electronic Systems (iSES), Dec. 2022.</p></li></ul>
+
+
+
+<div class="section-header">Analog and Mixed-Signal Synthesis, Modeling and Simulation</div>
+
+
+<ul><li>	<p>1) A. Nunez-Aldana, <span class="doboli">A. Doboli</span>, R. Vemuri, ``<i>A Top-Down Synthesis Methodology for Behavioral Mixed-Signal Systems Specified in VHDL-AMS</i>",
+Proceedings of the Second International Workshop on Design of Mixed-Mode Integrated Circuits and Applications, Guanajuato, 1998. <br>&nbsp;
+</p></li>
+<li>
+	<p>2) <span class="doboli">A.Doboli</span>, R. Vemuri,
+"<i>The Definition of a VHDL-AMS Subset for Behavioral
+Synthesis of Analog Systems</i>", Proceedings of the IEEE/VIUF International Workshop on Behavioral Modeling and Simulation (BMAS'98), Orlando, 1998. </p></li>
+<li>
+	<p>3) <span class="doboli">A.Doboli</span>, R. Vemuri,
+"<i>A VHDL-AMS Compiler and Architecture Generator
+for Behavioral Synthesis of Analog Systems</i>", Proceedings of Design, Automation, Test in Europe Conference, 1999
+Conference, IEEE CS Press, 1999 (nominated for <i>Best Paper Award</i>).
+</p></li>
+<li>
+	<p>4) A. Nunez-Aldana, N. Dhanwada, <span class="doboli">A. Doboli</span>, S. Ganesan, R. Vemuri, "<i>A Methodology for Behavioral Synthesis of Analog Systems</i>", Proceedings of the 1999 Southwest Symposium on Mixed-Signal Design, IEEE CS Press,
+1999.
+</p></li>
+<li>
+	<p>5) <span class="doboli">A.Doboli</span>, A. Nunez-Aldana, N. Dhanwada, S. Ganesan, R. Vemuri, "<i>Behavioral
+Synthesis of Analog Systems using Two-Layered Design Space Exploration</i>", Proceedings of the 36th Design Automation Conference, 1999.
+</p></li>
+<li>
+	<p>6) S. Ganesan, A. Nunez, N. Dhanwada, <span class="doboli">A.Doboli</span>, R. Vemuri, "<i>Rapid Prototyping of Mixed Signal Systems from VHDL-AMS</i>", Proceedings of
+the "IEEE/VIUF International Workshop on Behavioral Modeling and Simulation (BMAS'99)", Orlando, 1999.
+	</p></li>
+<li>
+	<p>7) <span class="doboli">A. Doboli</span>, R. Vemuri, "<i>Towards a Specification Notation for High-Level Synthesis of Mixed-Signal and Analog Systems</i>", International Workshop on Behavioral Modeling and Simulation (BMAS'00), Orlando, 2000. </p></li>
+<li>
+	<p>8) <span class="doboli">A. Doboli</span>, N. Dhanwada, R. Vemuri, "<i>A HeuristicTechnique for System-Level Architecture Generation from Signal-Flow Graph
+Representations of Analog Systems</i>", ISCAS'2000, Geneva. </p></li>
+<li>
+	<p>9) <span class="doboli">A. Doboli</span>, R. Vemuri, "<i>A Regularity-based Hierarchical Symbolic 
+Analysis Method for Large Analog Networks</i>", Proceedings of Design, Automation and Test in Europe Conference, 2001, Munich.
+	</p></li>
+<li>
+	<p>10) <span class="doboli">A. Doboli</span>, R. Vemuri,"<i>Hierarchical Optimzation for Synthesis of Linear Analog Systems</i>", ISCAS'2001, Sydney.
+	</p></li>
+<li>
+	<p>11) <span class="doboli">A. Doboli</span>, R. Vemuri, 
+"<i>Fast Evaluation of Digital Switching Noise for Synthesis of Mixed-Signal Applications</i>",
+International Workshop on Behavioral
+Modeling and Simulation (BMAS'01), Santa Rosa, 2001. </p></li>
+<li>
+	<p>12) <span class="doboli">A. Doboli</span>, R. Vemuri, 
+"<i>A Functional Specification Notation for Co-Design of Mixed Analog-Digital Systems</i>",
+Proc. of the Design, Automation and Test in Europe Conference, Paris, 2002.
+	</p></li>
+<li>
+	<p>13) H. Tang, <span class="doboli">A. Doboli</span>, ``<i>Layout Aware Synthesis Methodology for Analog Systems Based on Combined Block Sizing, Floorplanning and Global Routing</i>'', International Workshop on Logic and Synthesis (IWLS), New Orleans, 2002.
+	</p></li>
+<li>
+	<p>14) H. Tang, <span class="doboli">A. Doboli</span>, "<i>Employing Layout Templates for Synthesis of Analog Systems</i>", 45th Midwest Symposium on Circuits and Systems, Tulsa, OK, August 6-8 2002.
+	</p></li>
+<li>
+	<p>15) H. Tang, <span class="doboli">A. Doboli</span>, "<i>Layout-Aware Synthesis for Analog Systems Based on Combined Block Sizing, Floorplanning and Global Routing</i>", poster, 2002 ASIC/SOC Conference, September 25-27 2002, Rochester, NY.
+	</p></li>
+<li>
+	<p>16) S. Doboli, G. Gothoskar, <span class="doboli">A. Doboli</span>, "<i>Piecewise-Linear Modeling of Analog Circuits Based on Model Extraction from Trained Neural Networks</i>", Behavioral Modeling and Simulation Workshop (BMAS), Santa Rosa, 2002.
+	</p></li>
+<li>
+	<p>17) S. Doboli, G. Gothoskar, <span class="doboli">A. Doboli</span>, "<i>Extraction of Piecewise-Linear Analog Circuit Models from Trained Neural Networks using Hidden Neuron Clustering</i>", Proc. of the Design, Automation and Test in Europe Conference (DATE), Munich, 2003.
+	</p></li>
+<li>
+	<p>18) H. Tang, H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Layout-Aware Analog System Synthesis Based on Symbolic Layout Description and Combined Block Parameter Exploration, Placement and Routing</i>",Proc. of the  Annual Symposium on VLSI (ISVLSI), Tampa, 2003.
+	</p></li>
+<li>
+	<p>19) H. Tang, H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Synthesis of Continuous-Time Filters and Analog to Digital Converters by Integrated Constraint Transformation, Floorplanning and Routing</i>", Proceedings of the Great Lakes Symposium on VLSI (GLSVLSI), Washington DC, 2003.
+	</p></li>
+<li>
+	<p>20) S. Doboli, <span class="doboli">A. Doboli</span>, "<i>Piecewise-Linear Modeling of Analog Circuits using Trained Feed-Forward Neural Networks and Adaptive Clustering of Hidden Neurons</i>", 2003 International Joint Conference on Neural Networks (IJCNN), Portland, 2003.
+	</p></li>
+<li>
+	<p>21) H. Tang, H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Towards High-Level Synthesis of Analog and Mixed-Signal Systems from VHDL-AMS Specifications - A Case Study for a Sigma-Delta Analog-Digital Converter</i>", Forum on Specification and Design Languages (FDL'03), Frankfurt, 2003.
+	</p></li>
+<li>
+	<p>22) H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Fast Time Domain Symbolic Simulation for Synthesis of 
+	S-D Analog-Digital Converters</i>", Proc. of International Symposium on Circuits and Systems, Vancouver, 2004.
+	</p></li>
+<li>
+	<p>23) H. Zhang, <span class="doboli">A. Doboli</span>, S. Doboli, "<i>Fast Time-Domain Simulation Through Combined Symbolic Analysis and Piecewise Linear Modeling</i>", Proc. of Behavioral Modeling and Simulation Workshop (BMAS'04), San Jose, 2004.
+	</p></li>
+<li>
+	<p>24) H. Zhang, <span class="doboli">A. Doboli</span>, "<i>SystemC Simulation of Continuous-Time Sigma-Delta Analog-Digital Converters in the Presence of Non-linearities</i>", Forum on Specification and Design Languages (FDL'04), Lille, 2004.
+	</p></li>
+<li>
+	<p>25) H. Tang, <span class="doboli">A. Doboli</span>, "<i>MINLP Based Topology Synthesis for Delta-Sigma Modulators Optimized for Signal Path Complexity, Sensitivity and Power Consumption</i>", Proc. Design, Automation and Test in Europe Conference (DATE'05), pp. 254-269, 2005.
+	</p></li>
+<li>
+	<p>26) H. Zhang, <span class="doboli">A. Doboli</span>, "<i>An Explorative Tile-based Tool for Automated Design, Placement and Routing of High Frequency Analog Filters</i>", International Symposium on Circuits and Systems (ISCAS), Kobe, 2005.
+	</p></li>
+<li>
+	<p>27) H. Tang, <span class="doboli">A. Doboli</span>, "<i>Parameter Domain Pruning for Improving Convergence of Synthesis Algorithms</i>", International Symposium on Circuits and Systems (ISCAS), Kobe, 2005.
+	</p></li>
+<li>
+	<p>28) H. Tang, H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Layout Aware Analog Synthesis based on Multi-level Optimization, Performance Model Approximation, and Solution Space Pruning</i>", SINTES12 (International Symposium on System Theory, Automation, Robotics, Computers, Electronics, and Instrumentation), Craiova (Romania), 2005.
+	</p></li>
+<li>
+	<p>29) Y. Weng, <span class="doboli">A. Doboli</span>, "<i>Digital Cell Macromodel with Regular Substrate Template and EKV based MOSFET Model</i>", Proc. GLS VLSI Conference (GLSVLSI), pp. 172-175, 2005.
+	</p></li>
+<li>
+	<p>30) Y. Wei, <span class="doboli">A. Doboli</span>, "<i>Systematic Development of Analog Circuit Structural Macromodels through Behavioral Model Decoupling</i>", Proc. of the Design Automation Conference (DAC), pp. 57-62, 2005.
+	</p></li>
+<li>
+	<p>31) Y. Wei, <span class="doboli">A. Doboli</span>, "<i>Library of Structural Analog Cell Macromodels for Design of Continuous-Time Reconfigurable Delta-Sigma Modulators</i>", Proc. of the International Symposium on Circuits and Systems (ISCAS), May 2006.
+	</p></li>
+<li>
+	<p>32) H. Zhang, <span class="doboli">A. Doboli</span>, "<i> ALAMO: An Improved Sigma-Space Based Methodology for Modeling Process Parameter Variations in Analog Circuits</i>", Proc. of the Design Automation and Test in Europe Conference (DATE'06), March 2006.
+	</p></li>
+<li>
+	<p>33) Y. Wei, H. Tang, <span class="doboli">A. Doboli</span>, "<i>Systematic Methodology for Designing Reconfigurable Delta Sigma Modulator Topologies for Multimode Communication Systems</i>", Proc. of the Design Automation and Test in Europe Conference (DATE'06), March 2006.
+	</p></li>
+<li>
+	<p>34) Y. Wei, P. SUN, <span class="doboli">A. Doboli</span>, "<i>Reconfigurable Switched Capacitor Delta-Sigma Modulator Topology Design</i>", Proc. of the System on Chip Conference (SOCC), 2006.
+	</p></li>
+<li>
+	<p>35) Y. Wei, <span class="doboli">A. Doboli</span>, "<i>Systematic Development of Nonlinear Analog Circuit Macromodels Through Successive Operator Composition and Nonlinear Model Decoupling</i>", Proc. of the Design Automation Conference (DAC), July 2006.
+	</p></li>
+<li>
+	<p>36) P. Sun, Y. Wei, <span class="doboli">A. Doboli</span>, "<i>Flexibility-oriented Design Methodology for Reconfigurable Delta Sigma Modulators</i>", Proc. of the Design Automation and Test in Europe Conference (DATE'07), 2007.
+	</p></li>
+<li>
+	<p>37) P. Sun, Y. Zhao, M. Gilberti, <span class="doboli">A. Doboli</span>, D. Curiac, D. Pescaru, "Dynamic Reconfiguration of Mixed-Domain Embedded Systems for Applications with Variable Performance Requirements", Adaptive Hardware and Systems (AHS), 2008.
+	</p></li>
+<li>
+	<p>38) P. Sun, C. Ferent, M. Gilberti, <span class="doboli">A. Doboli</span>, "Online AMS Frontend Reconfiguration for Sensor Network Applications", European Conference on Circuit Theory and Design (ECCTD'09), 2009.
+	</p></li>
+<li>
+	<p>39) C. Ferent, <span class="doboli">A. Doboli</span>, "A Symbolic Technique for Automated Characterization of the Uniqueness and Similarity of  Analog Circuit Design Features", Design, Automation and Test 
+	        in Europe Conference (DATE'11), 2011.
+	</p></li>
+<li>
+<p>40) C. Ferent, <span class="doboli">A. Doboli</span>, 
+``<i>Systematic Comparison of Analog Circuits through Dual Topological-Symbolic Matching</i>'', 
+Design Automation Conference, POSTER, 2012.
+</p></li>
+<li>
+<p>41) C. Ferent, <span class="doboli">A. Doboli</span>, 
+``<i>Systematic Comparison of Two Low-Voltage Amplifiers using Topology Matching and Performance Constraints</i>'', 
+IEEE NEWCAS, 2012.
+</p></li>
+<li>
+<p><b>42) A. Doboli</b>, 
+``<i>Associative Concept Structure for Concept Combination and Innovation in Electronic Circuit Design</i>'', 
+13th Neural Computation and Psychology Workshop, POSTER, 2012.
+</p></li>
+<li> <p>43) C. Ferent, <span class="doboli">A. Doboli</span>, ``<i>A Prototype Framework for Conceptual Design of Novel Analog Circuits</i>'', International Conference on Synthesis, Modeling, Analysis and Simulation Methods and Applications to Circuit Design, 2012.
+	</p></li>
+<li> <p>44) C. Ferent, <span class="doboli">A. Doboli</span>, ``<i>Formal Representation of the Design Feature Variety in Analog Circuits</i>'', Design Automation Conference, Work-in-progress (poster), June 2013.
+	</p></li>
+<li>
+	<p>45) C. Ferent, <span class="doboli">A. Doboli</span>, ``<i>Formal Representation of the Design Feature Variety in Analog Circuits</i>'', FDL, 2013.
+	</p></li>
+<li> <p>46) C. Ferent, <span class="doboli">A. Doboli</span>, ``<i>Novel Circuit Topology Synthesis Method using Circuit Feature Mining and Symbolic Comparison</i>'', Design, Automation and Test in Europe Conference (DATE), 2014.</p></li>
+<li> <p>47) F. Jiao, S. Montano, <span class="doboli">A. Doboli</span>, ``<i>Knowledge-Intensive, Causal Reasoning for Analog Circuit Topology Synthesis in Emergent and Innovative Applications.</i>'', Design, Automation and Test in Europe Conference (DATE), Grenoble, March 2015.
+</p></li>
+<li> <p>48) F. Jiao, <span class="doboli">A. Doboli</span>, ``<i>A Low-Voltage, Low-Power Amplifier Created by Reasoning-Based, Systematic Topology Synthesis.</i>'', ISCAS, May 2015.
+</p></li>
+<li>
+<p>49) F. Jiao, <span class="doboli">A. Doboli</span>, ``<i>Causal Reasoning-based Approach for Analog Circuit Verification</i>'', SMACD Conference, 2015.</p></li>
+<li><p> 50) H.Li, F. Jiao, <span class="doboli">A. Doboli</span>, ``<i>Analog Circuit Topological Feature Extraction with Unsupervised Learning of New Sub-structures</i>'', Design, Automation and Test in Europe Conference (DATE), 2016.
+</p></li>
+<li><p>51) F. Jiao, <span class="doboli">A. Doboli</span>, ``<i>Three Learning Methods for Reasoning-Based Synthesis of Novel Analog Circuits</i>'', ISCAS, 2016.
+</p></li>
+<li><p>52) X. Liu and <span class="doboli">A. Doboli</span>, ``<i>Moving beyond traditional electronic design automation: Data-driven design of analog circuits</i>'', International Conference on Synthesis, Modeling, Analysis and Simulation Methods and Applications to Circuit Design (SMACD), 2016, pp. 1-4.
+</p></li>
+<li> <p>53) <span class="doboli">A. Doboli</span>, ``<i>Towards AMS Synthesis in the Era of Machine Learning</i>'', Future of Information and Communication Conference (FICC), 2022.
+</p></li></ul>
+
+
+<div class="section-header">
+Cyber-Physical Systems</div>
+<ul><li>
+	<p>1) C. Volosencu, D. Curiac, O. Banias, C. Ferent, D. Pescaru, <span class="doboli">A. Doboli</span>, "Hierarchical Approach for Lighting Control in Future Urban Environments", 
+      2008 IEEE-TTTC International Conference on Automation, Quality and Testing, Robotics (AQTR), May 2008.
+	</p></li>
+<li>
+	<p>2) C. Istin, D. Pescaru, <span class="doboli">A. Doboli</span>, "Energy Saving Strategy for 
+     Video-based Sensor Networks under Field Coverage Preservation", 
+2008 IEEE-TTTC International Conference on Automation, Quality and Testing, Robotics (AQTR), May 2008.
+	</p></li>
+<li>
+	<p>3) C. Istin, D. Pescaru, <span class="doboli">A. Doboli</span>, "Impact of Coverage Preservation Techniques
+on Prolonging the Network Lifetime in Traffic Surveillance Applications", 
+IEEE Intelligent Computer Communication and Processing, 2008.
+	</p></li>
+<li>
+<p>4) D. Curiac, C. Volosencu, D. Pescaru, <span class="doboli">A. Doboli</span>, ``Using Wireless Sensor-Controller 
+Networks for Distributed Control in High Reliability Applications'', IEEE International Conference on
+Computer Communication and Networks (ICCCN), Sensor Networks Workshop, 2008. </p></li>
+<li>
+	<p>5) M. Wang, Y. Zhao, D. Curiac, D. Pescaru, <span class="doboli">A. Doboli</span>, "Towards a Model and 
+Specification for Visual Programming of Massively Distributed Embedded Systems", Proc. of IEEE International
+Workshop on Robotic and Sensors Environments (ROSE), Ottawa, 2008.
+	</p></li>
+<li>
+	<p>6) C. Istin, D. Pescaru, D. Curiac, H. Ciocarlie, <span class="doboli">A. Doboli</span>, ``Reliable Field of View Coverage in Video-Camera based Wireless Networks for Traffic Management Applications'', Proc. of IEEE International Symposium on Signal Processing and Information Technology (ISSPIT), Sarajevo, 2008.
+	</p></li>
+<li>
+    <p>7) V. Subramanian, <span class="doboli">A. Doboli</span>, "Online Adaptation Policy Design for Grid Sensor 
+Networks with Reconfigurable Nodes", Proceedings of Design, Automation and Test in Europe Conferences, April 2009.
+</p></li>
+<li>
+    <p>8) F. Naghiu, D. Pescaru, G. Magureanu, I. Jian <span class="doboli">A. Doboli</span>, "Corrections of Sensing Error in Video-Based Traffic Surveillance", Symposium on Computational Intelligence (SACI), 2009.
+</p></li>
+<li>
+    <p>9) V. Subramanian, <span class="doboli">A. Doboli</span>, "PNet: A Grid type Sensor Network of Reconfigurable Nodes", Workshop on Cyber-Physical Systems (WCPS), Montreal, 2009.
+</p></li>
+<li>
+    <p>10) M. Gilberti, <span class="doboli">A. Doboli</span>, "Synergistic Reconfiguration of Adaptive Precision Chemical Classifiers", NASA/ESA Adaptive Hardware and Systems Conference, San Franscisco, 2009.
+</p></li>
+<li>
+    <p>11) M. Wang, <span class="doboli">A. Doboli</span>, "Location-Aware, Flexible Task Management for Collaborating Unmanned Autonomous Vehicles", NASA/ESA Adaptive Hardware and Systems Conference, San Franscisco, 2009.
+</p></li>
+<li>
+    <p>12) C. Ferent, <span class="doboli">A. Doboli</span>, "PNETMAP: Virtual Network Implementation on a Partially-known Physical Network", 2nd International Workshop on Dependable Network Computing and Mobile Systems (DNCMS 2009), Niagara Falls, 2009.
+</p></li>
+<li>
+    <p>13) C. Ferent, V. Subramanian, M. Gilberti, <span class="doboli">A. Doboli</span>, "Linear Programming  Approach for Performance-Driven Data Aggregation in Networks of Embedded Sensors", 
+Proc. Design, Automation and Test in Europe Conference (DATE 2010), Dresden, 2010.
+</p></li>
+<li>
+<p>14) C. Ferent, V. Subramanian, M. Gilberti, <span class="doboli">A. Doboli</span>, "Real-Time Gas Cloud Detection by Data Aggregation in Networks of Embedded Sensors", accepted for publication, IEEE Systems Conference, 2010.
+</p></li>
+<li>
+<p>15) C. Istin, D. Pescaru, <span class="doboli">A. Doboli</span>, "Monte-Carlo Simulation of a Dynamic Coverage Preservation Algorithm for Video Wireless Sensor Networks", accepted for publication, International Conference on Dependability of Computer Systems DepCoS -
+RELCOMEX, 2010.
+</p></li>
+<li>
+<p>16) G. Magureanu, M. Gavrilescu, D. Pescaru, <span class="doboli">A. Doboli</span>, ``UML Support for Optimizing
+Goals of Distributed Control in Traffic Management Applications'', 
+International Workshop on Robotic and Sensors Environments (ROSE), Phoenix, AZ, 2010.
+</p></li>
+<li>
+<p>17) M. Wang, <span class="doboli">A. Doboli</span>, ``Dependable Distributed Data Acquisition Through
+Groups of Agents Operating Autonomously'', International Workshop on Robotic and Sensors 
+Environments (ROSE), Phoenix, AZ, 2010.
+</p></li>
+<li>
+<p>18) A. Umbarkar, V. Subramanian, <span class="doboli">A. Doboli</span>, 
+         ``Improved Sound-based Localization through a Network of Reconfigurable Mixed-Signal Nodes'', 
+		 International Workshop on Robotic and Sensors Environments (ROSE), Phoenix, AZ, 2010.
+</p></li>
+<li>
+<p>19) A. Umbarkar, V. Subramanian, <span class="doboli">A. Doboli</span>, 
+         ``Improved Sound-based Localization through a Network of Reconfigurable Mixed-Signal Nodes'', 
+		 International Workshop on Robotic and Sensors Environments (ROSE), Phoenix, AZ, 2010.
+</p></li>
+<li>
+<p>20) V. Subramanian, A. Umbarkar, <span class="doboli">A. Doboli</span>, 
+         ``Maximizing the Accuracy of Sound Based Tracking via a Low-Cost Network of Reconfigurable Embedded Nodes'', 
+		 Adaptive and Hardware Systems (AHS), SanDiego, 2011.
+</p></li>
+<li>
+<p>21) V. Subramanian, A. Umbarkar, <span class="doboli">A. Doboli</span>, 
+``Decentralized Event Detection using Distributed Interrupts in Cyber Physical
+Systems'', IEEE International Systems Conference, 2012.
+
+</p></li>
+<li>
+<p>22) V. Subramanian, A. Umbarkar, <span class="doboli">A. Doboli</span>, 
+``<i>Decentralized Detection and Tracking of Emergent Kinetic Data for Wireless Grids of Embedded Sensors</i>'', 
+ Adaptive and Hardware Systems (AHS), 2012.
+</p></li>
+<li>
+<p>23) A. Umbarkar, K. Shreyas, <span class="doboli">A. Doboli</span>, 
+``<i>Online Construction of Analytical Prediction Models for Physical Environments: Application to
+Traffic Scene Modeling</i>'', AVICPS Workshop, Dec. 2012.
+</p></li>
+<li>
+<p>24) A. Umbarkar, V. Subramanian, <span class="doboli">A. Doboli</span>, 
+``<i>A Multi-Level Variable Lumping Scheme for Robust Data Modeling in Distributed Sensing Environments</i>'', Design Automation Conference, Work-in-progress (poster), June 2013.
+</p></li>
+<li>
+<p>25) S. Kaghaz-Garan, A. Umbarkar, <span class="doboli">A. Doboli</span>, ``<i>Joint Localization and Fingerprinting of Sound Sources for Auditory Scene Analysis</i>'', IEEE ROSE Workshop, 2014.</p></li>
+<li>
+<p>26) A. Umbarkar, V. Subramanian, <span class="doboli">A. Doboli</span>, 
+``<i>A Multi-Level Variable Lumping Scheme for Robust Data Modeling in Distributed Sensing Environments</i>'', IEEE ROSE Workshop, Oct 2014.
+</p></li>
+<li>
+<p>27) <span class="doboli">A. Doboli</span>, D. Curiac, D. Pescaru, S. Doboli, W. Tang, C. Volosencu, M. Gilberti, O. Banias, and
+C. Istin, ``<i>Cities of the future: Employing wireless sensor networks for efficient decision making in complex environments</i>'', arXiv preprint arXiv:1808.01169, 2018.</p></li></ul>
+
+
+<div class="section-header">Systems-on-Chip Design and Hardware/Software Co-Design</div>
+<ul><li>
+	<p>1) P. Eles, Z. Peng, <span class="doboli">A. Doboli</span>, 
+"<i>VHDL System - Level Specification and Partitioning in a Hardware/Software Co-Synthesis Environment</i>",
+Proceedings of 3rd International Workshop on Hardware/Software Codesign,
+Grenoble, IEEE CS Press, 1994. <br>&nbsp;
+</p></li>
+<li>
+	<p>2) P. Eles, Z. Peng, K. Kuchcinski, <span class="doboli">A. Doboli</span>, 
+"<i>Hardware/Software Partitioning of VHDL System Specification</i>", Proceedings of EuroDAC/EuroVHDL'96,
+Geneva, IEEE CS Press, 1996. </p></li>
+<li>
+	<p>3) P. Eles, Z. Peng, K. Kuchcinski, <span class="doboli">A. Doboli</span>,
+"<i>Hardware/Software Partitioning with Iterative Improvment Heuristics</i>",&nbsp; 
+Proceedings of ISSS'96, IEEE CS Press, 1996.
+</p></li>
+<li>
+	<p>4) P. Eles, K. Kuchcinski, Z. Peng, <span class="doboli">A. Doboli</span>, P. Pop, 
+"<i>Scheduling of Conditional Process Graphs for the Synthesis of Embedded Systems</i>",&nbsp;
+Proceedings of DATE'98 Conference, IEEE CS Press, 1998.
+</p></li>
+<li>
+	<p>5) P. Eles, K. Kuchcinski, Z. Peng, <span class="doboli">A. Doboli</span>, P. Pop, 
+"<i>Process Scheduling for Performance Estimation and Synthesis of Hardware/Software
+Systems</i>", Proceedings of EuroMicro Conference, IEEE CS Press, 1998. </p></li>
+<li>
+	<p>6) <span class="doboli">A. Doboli</span>, P. Eles,
+"<i>Scheduling of Partitioned Specifications for Hardware/Software Co-Synthesis of Multiprocessor Architectures</i>",
+Proceedings of the International Conference on Technical Informatics (ConTi'98),
+Timisoara,1998.
+</p></li>
+<li>
+	<p>7) <span class="doboli">A. Doboli</span>, P. Eles,
+"<i>Scheduling under Control Dependencies for Heterogeneous Architectures</i>" , Proceedings of the ICCD'98, 
+IEEE CS Press,1998.
+</p></li>
+<li>
+	<p>8) <span class="doboli">A. Doboli</span>, "<i>Integrated Hardware-Software Co-Synthesis and High-Level 
+Synthesis for Design of Embedded Systems under Power and Latency Constraints</i>", Proceedings of the Design, Automation and Test in Europe Conference, 2001, 
+Munich. </p></li>
+<li>
+	<p>9) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, 
+``<i>A Methodology for Core Placement and Bus Synthesis under Time, Area and Energy Consumption Constraints</i>'',
+International Workshop on Logic and Synthesis, New Orleans, 2002.
+	</p></li>
+<li>
+	<p>10) V. Damle, <span class="doboli">A. Doboli</span>, 
+``<i>Pattern-Based Pin-to-Pin Routing for High Speed Digital Circuits in Deep Submicron Technologies</i>'',
+accepted for the Southwest Symposium on Mixed Signal Design (SSMSD), Las Vegas, 2003.
+	</p></li>
+<li>
+	<p>11) S. Kallakuri, <span class="doboli">A. Doboli</span>, S. Doboli, 
+``<i>Applying Stochastic Modeling to Bus Arbitration for Network-on-Chip Systems</i>'',
+Proc. of the 2003 International Conference on VLSI, Las Vegas, 2003.
+	</p></li>
+<li>
+	<p>12) N. Thepayasuwan, V. Damle, <span class="doboli">A. Doboli</span>, 
+``<i>Bus Architecture Synthesis for Hardware-Software Co-Design for Deep Submicron Systems on Chip</i>'',
+	International Conference on Computer Design (ICCD) 2003, San Jose CA.
+	</p></li>
+<li>
+	<p>13) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>OSIRIS: Automated Synthesis of Flat and Hierarchical Bus Architectures for Deep Submicron Systems-on-Chip</i>", International Symposium on VLSI (ISVLSI), 2004.
+	</p></li>
+<li>
+	<p>14) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>Hardware-Software Co-Design of Resource Constrained Systems on a Chip in Deep Submicron Technology</i>", International Workshop on Embedded Computing Systems (ECS-04), pp. 818-823, 2004.
+	</p></li>
+<li>
+	<p>15) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>A Nonlinear Programming-based Methodology for Combined Core Placement and Bus Synthesis under Time, Area and Energy Consumption Constraints</i>", Conference on Technical Informatics, Timisoara, May 25-27 2004.
+	</p></li>
+<li>
+	<p>16) S. Kallakuri, <span class="doboli">A. Doboli</span>, S. Doboli, "<i>Stochastic Modeling Based Environment for Synthesis and Comparison of Bus Arbitration Policies</i>", Proc. of the International Symposium on VLSI (ISVLSI), pp. 199-206, 2004.
+	</p></li>
+<li>
+	<p>17) N. Thepayasuwan, <span class="doboli">A. Doboli</span>, 
+``<i>Layout Conscious Bus Architecture Synthesis for Deep Submicron Systems on Chip</i>'',
+Design, Automation and Test in Europe Conference (DATE) 2004, Paris.
+	</p></li>
+<li>
+	<p>18) Y. Weng, S. Kallakuri, A. Liang, <span class="doboli">A. Doboli</span>, S. Hong, T. Robertazzi, S. Doboli,
+``<i>Dynamic Architecture Adaptation to Improve Scalability of Sensor Networks:
+A Case Study for a Smart Sensor for Face Recognition</i>'', 
+Work in Progress Section, Real Time System Symposium (RTSS), 2004, Lisbon.
+	</p></li>
+<li>
+	<p>19) Y. Weng, <span class="doboli">A. Doboli</span>, ``<i>Smart Sensor Architecture Customized for Image Processing Applications</i>'', Proc. 10th IEEE Real-Time and Embedded Technology and Applications
+Symposium, pp. 396-403, 2004. </p></li>
+<li>
+	<p>20) S. Kallakuri, <span class="doboli">A. Doboli</span>, "<i>Buffer Insertion for Bridges and Optimal Buffer Sizing for Communication Sub-System of Systems on Chip</i>", Proc. Design, Automation and Test in Europe Conference (DATE'05), Munich, 2005.
+	</p></li>
+<li>
+	<p>21) S. Kallakuri, N. Thepeyasuwan, <span class="doboli">A. Doboli</span>, E. Feinberg, 
+"<i>A Continuous Time Markov Decision Process based On-Chip Buffer Allocation Methodology</i>", GLS VLSI Conference (GLSVLSI), April 2005.
+	</p></li>
+<li>
+	<p>22) S. Kallakuri, N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>Communication Subsystem Synthesis and Analysis Tool Using Bus Architecture Generation and Stochastic Arbitration Policies</i>", International Symposium on Circuits and Systems (ISCAS), Kobe, 2005.
+	</p></li>
+<li>
+	<p>23) S. Kallakuri, <span class="doboli">A. Doboli</span>, "<i>Energy Conscious Online Architecture Adaptation for Varying Latency Constraints in Sensor Network Applications</i>", International Symposium on System Systems and CODES (ISSS+CODES), New York, 2005.
+	</p></li>
+<li>
+	<p>24) S. Kallakuri, <span class="doboli">A. Doboli</span>, S. Doboli, D. Pescaru, "<i>SoC Design Point Selection and Dynamic Adaptation under Continuously Varying Throughput Constraints</i>", NASA/ESA Conference on Adaptive Hardware and Systems (AHS-2007), 2007.
+	</p></li>
+<li>
+	<p>25) M. Wang, <span class="doboli">A. Doboli</span>, T. Robertazzi, S. Doboli, D. Curiac, "<i>Towards Scallable Distributed Control of Unmanned Autonomous Vehicles</i>", International Symposium on Applied Computational Intelligence and Informatics (SACI'2007), 2007.
+	</p></li>
+<li>
+	<p>26) M. Gilberti, <span class="doboli">A. Doboli</span>, "Adaptive Precision Neural Networks for Image Classification", 
+         Adaptive Hardware and Systems Conference (AHS), 2008.
+	</p></li>
+<li>
+	<p>27) M. Gilberti, <span class="doboli">A. Doboli</span>, ``Collaborative Reconfigurable Computing Blocks for
+Classification and High-Level Decision Making'', International Symposium on Spectral Sensing Research (ISSSR), 2008.
+	</p></li>
+<li>
+    <p>28) R. Yarden, C. Surage, K. Il Chong, <span class="doboli">A. Doboli</span>, E. Voisan, C. Mocanu, "Tuki: A Voice Activated Information Browser", IEEE LISAT Conference, Farmingdale, NY 2009.
+</p></li></ul>
+<div class="section-header">
+High-Level Synthesis</div>
+<ul><li>
+	<p>1) P. Eles, K. Kuchcinski, Z. Peng, <span class="doboli">A. Doboli</span>,&nbsp; "<i>Back-Annotation
+of VHDL Behavioral Models for Postsynthesis Simulation</i>", Proceedings
+of 21th EuroMicro Conference, Como, IEEE CS Press, 1995. <br>&nbsp;
+</p></li>
+<li>
+	<p>2) P. Eles, K. Kuchcinski, Z. Peng, <span class="doboli">A. Doboli</span>, 
+"<i>Specification of timing constraints in VHDL for High-Level Synthesis</i>", Proceedings of
+EuroDAC/EuroVHDL, Brighton, IEEE CS Press, 1995 (nominated for <i>Best
+Paper</i>).
+</p></li>
+<li>
+	<p>3) <span class="doboli">A. Doboli</span>, R. Vemuri,"<i>Integrated High-Level Synthesis and Power-Net Routing for Digital Design under Switching 
+Noise Constraints</i>", Proceedings of the Design Automation Conference 2001, Las Vegas.
+	</p></li>
+<li>
+	<p>4) N. Thepayasuwan, <span class="doboli">A. Doboli</span>,"<i>An Exploration Based Binding and Scheduling Technique for Synthesis of Digital Blocks for Mixed-Signal Applications</i>", Proc. ISCAS 2003, Bangkok.
+	</p></li>
+<li>
+	<p>&nbsp;5) J.-H. Mun, M. Peng, S. Hong, <span class="doboli">A. Doboli</span>, W. Tang, 
+"<i>Design Study of 2x2 Core Architecture for Matrix Multiplications via Programmable Graph Architecture</i>", IEEE Systems on Chip Conference (SOCC), Washington DC, September 2005.
+	</p></li>
+<li>
+	<p>6) Y. Zhao, <span class="doboli">A. Doboli</span>, "<i>Finding Broad-Scale Patterns in Large Size Electronic Circuit
+Netlist</i>", 48th IEEE International Midwest Symposium on Circuits and Systems (MWSCAS), Cincinnati, August 7-10 2005.
+	</p></li></ul>
+
+<p><b><font size="4">Submitted Conference Papers</b>
+</font>
+</p><ul>
+
+        <li>
+	<p>1) Y. Zhao, M. Wang, D. Curiac, <span class="doboli">A. Doboli</span>, "ILP based Task Assignment and Scheduling for Collaborating Unmanned Autonomous Vehicles", submitted, Jan 2008.
+	</p></li>	
+
+</ul>
+
+<p><b><font size="4">Papers on Education</b>
+</font>
+</p><ul><li>
+	<p>1) <span class="doboli">A. Doboli</span>, E. Currie, P. Kane, D. Van Ess, "<i>New and Innovative Educational Material for Teaching Mixed-Domain Embedded System Design
+to Undergraduate/Graduate Students</i>", ASEE Annual Conference &amp; Exposition, Pittsburgh, 2008.
+	</p></li>
+<li>
+	<p>2) <span class="doboli">A. Doboli</span>, S. Doboli, E. Currie, "Visual Embedded System Programming has Arrived!", Frontiers in Education, Saratoga Springs, 2008.
+	</p></li>
+<li>
+	<p>3) <span class="doboli">A. Doboli</span>, S. Doboli, E. Currie, "Preparing Computer Engineers for a Global Economy: A Study on Effective Collaboration Practices in Global 
+Student Teams", Frontiers in Education, Austin, 2009.
+	</p></li></ul>
+<p><b><font size="4">Other Papers and Technical Reports</b>
+</font>
+</p><ul><li>
+	<p><span class="doboli">A. Doboli</span>, R. Vemuri, "<i>aBlox - A Hierarchical Representation
+for Behavioral Synthesis of Analog Systems from VHDL-AMS"</i>, TR-DDEL,
+University of Cincinnati, April 1998. </p></li>
+<li>
+	<p><span class="doboli">A. Doboli</span>, N. Dhanwada, R. Vemuri, "<i>An Heuristic Algorithm
+for System-Level Architecture Generation from Signal-Flow Graph Representations
+of Analog Systems</i>", TR-DDEL, University of Cincinnati, April 1999. </p></li>
+<li>
+	<p><span class="doboli">A. Doboli</span>, R. Vemuri, "<i>Effective Techniques for Exploration-based
+Synthesis of Analog Systems from High-Level Specifications</i>", TR-DDEL,
+University of Cincinnati, September 1999. </p></li>
+<li>
+	<p><span class="doboli">A. Doboli</span>, R. Vemuri, "<i>A Binding and Scheduling Technique
+for Synthesis of Mixed-Signal Applications</i>", TR-DDEL, University of
+Cincinnati, March 2000. </p></li>
+<li>
+	<p>N. Thepayasuwan, V. Damle, <span class="doboli">A. Doboli</span>, "<i>A Nonlinear Programming-Based Methodology for Combined
+Core Placement and Bus Synthesis Under Time, Area and Energy Consumption Constraints</i>", TR-VSD-LAB, 
+State University of New York at Stony Brook, April 2002.</p></li>
+<li>
+	<p>H. Tang, <span class="doboli">A. Doboli</span>, "<i>Layout-Aware Synthesis for Analog Systems Based on Combined Block Sizing, Floorplanning and Global Routing</i>", TR-VSD-LAB, State University of New York at Stony Brook, April 2002.
+	</p></li>
+<li>
+	<p>H. Tang, P. Karthik, H. Zhang, <span class="doboli">A. Doboli</span>, "<i>Layout-Aware Analog System Synthesis Based on Symbolic Layout and Combined Block Parameter Exploration, Placement and Global Routing</i>", TR-VSD-LAB, State University of New York at Stony Brook, April 2002.
+	</p></li>
+<li>
+	<p>N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>Hardware-Software Co-Design of Resource Constrained Systems on a Chip in Deep Submicron Technology</i>", TR-VSD-LAB, State University of New York at Stony Brook, June 2003.
+	</p></li>
+<li>
+	<p>N. Thepayasuwan, <span class="doboli">A. Doboli</span>, "<i>Layout Conscious Bus Architecture Synthesis for Deep Submicron Systems on Chip</i>", TR-VSD-LAB, State University of New York at Stony Brook, September 2003.
+	</p></li>
+<li>
+	<p>J. Ingenito, R. Lobb, J. Leon, W. Ho, R. Larino, <span class="doboli">A. Doboli</span>, "<i>Two Embedded Solutions for Aiding On-Campus Navigation for Visually Challenged Students</i>", Conference on Instructional Technologies (CIT), June 1-4 2004.
+	</p></li>
+<li>
+	<p>Y. Weng, S. Kallakuri, <span class="doboli">A. Doboli</span>, "<i>A Case Study for Design of Smart Sensor Architecture</i>", CEWIT 2004 Business Without Boundaries, November 9 2004.
+	</p></li></ul>
+
+
+
+</body></html>
+
+  <br>
+  <a href="https://scholar.google.com/citations?user=uIRzMo8AAAAJ&hl=en" target="_blank" class="scholar-btn">
+    🎓 View Full Record on Google Scholar →
+  </a>
+
+</div>
+
+<footer>
+  <p>© 2026 Alex Doboli, Ph.D. · Professor, Dept. of Electrical and Computer Engineering · Stony Brook University</p>
+</footer>
+</body>
+</html>

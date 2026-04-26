@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Doboli, Ph.D. — Professor, Stony Brook University</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0d1f3c;
+    --navy-mid:   #1a3158;
+    --accent:     #8b0000;
+    --accent-soft:#b33030;
+    --gold:       #c9a84c;
+    --cream:      #faf8f5;
+    --white:      #ffffff;
+    --text:       #1a1a2a;
+    --text-mid:   #444460;
+    --text-light: #888899;
+    --border:     #e0dbd4;
+    --section-bg: #f4f1ec;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    background: rgba(13,31,60,0.97);
+    backdrop-filter: blur(12px);
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .nav-logo {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--white);
+    letter-spacing: 0.03em;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    padding-top: 58px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139,0,0,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-photo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 6px rgba(201,168,76,0.15), 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .hero-dept {
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .hero-content {}
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-name {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 1.4rem;
+    line-height: 1.6;
+  }
+  .hero-title strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .stat-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-soft); border-color: var(--accent-soft); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 3.5rem 0; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    color: var(--text-mid);
+    font-size: 0.95rem;
+    max-width: 650px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  /* ── home ── */
+  #home {text-decoration:none;}
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-mid);
+    margin-bottom: 0.9rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .about-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .about-card {
+    background: var(--section-bg);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    border-left: 3px solid var(--accent);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .about-card-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .about-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .about-card p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.5; }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--section-bg); }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+  }
+
+  .research-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .research-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .research-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.09); transform: translateY(-3px); }
+  .research-card:hover::before { transform: scaleX(1); }
+
+  .research-card-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .research-card h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .research-card p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.65; }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: var(--white); }
+
+  .pub-nav {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .pub-nav-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--text-mid);
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .pub-nav-btn:hover, .pub-nav-btn.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+
+  .pub-recent {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .pub-item {
+    background: var(--section-bg);
+    border-radius: 10px;
+    padding: 1.4rem 1.8rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    transition: all 0.2s;
+  }
+  .pub-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+
+  .pub-item h4 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+    line-height: 1.4;
+  }
+  .pub-item p { font-size: 0.83rem; color: var(--text-mid); }
+  .pub-item .pub-venue {
+    font-style: italic;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+  }
+
+  .pub-links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .pub-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .pub-link-btn.primary {
+    background: var(--accent);
+    color: white;
+  }
+  .pub-link-btn.primary:hover { background: var(--accent-soft); transform: translateY(-2px); }
+
+  .pub-link-btn.secondary {
+    background: var(--navy);
+    color: white;
+  }
+  .pub-link-btn.secondary:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+  /* ── TEACHING ── */
+  #teaching { background: var(--section-bg); }
+
+  .teaching-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .teaching-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .teaching-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+  .teaching-level {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .teaching-course {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .teaching-course:last-child { border-bottom: none; }
+
+  .course-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--navy);
+    flex-shrink: 0;
+    margin-right: 1rem;
+  }
+
+  .course-code a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(139,0,0,0.3);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .course-code a:hover {
+    border-color: var(--accent);
+  }
+
+  .course-name { text-align:center; font-size: 0.83rem; color: var(--text-mid); line-height: 1.4; }
+  .course-semester { font-size: 0.72rem; color: var(--text-light); flex-shrink: 0; margin-left: 0.5rem; }
+
+  /* ── PRESENTATIONS ── */
+  #presentations { background: var(--white); }
+
+  .presentations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .presentation-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.9rem 1.2rem;
+    background: var(--section-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .presentation-item:hover { border-color: var(--accent); }
+
+  .pres-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--accent);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .pres-type.poster { background: var(--navy-mid); }
+  .pres-type.invited { background: var(--gold); color: var(--navy); }
+
+  .presentation-item p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.5; }
+
+  /* ── READINGS ── */
+  #readings { background: var(--section-bg); }
+
+  .readings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+  }
+
+  .reading-item {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.4;
+    transition: all 0.2s;
+  }
+  .reading-item:hover { border-color: var(--accent); color: var(--navy); }
+  .reading-item strong { display: block; font-size: 0.75rem; color: var(--text-light); margin-bottom: 0.2rem; }
+
+  /* ── LAB ── */
+  #lab { background: var(--white); }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .lab-section h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .lab-member {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .lab-member:last-child { border-bottom: none; }
+
+  .member-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .member-dot.alumni { background: var(--text-light); }
+
+  .member-name { font-size: 0.88rem; font-weight: 500; color: var(--navy); }
+  .member-info { font-size: 0.78rem; color: var(--text-light); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: var(--gold); }
+  #contact .section-subtitle { color: rgba(255,255,255,0.5); }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+  }
+  .contact-row strong { color: var(--gold); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; min-width: 80px; }
+
+  .contact-row a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  .contact-row a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    padding: 1.5rem;
+    color: rgba(255,255,255,0.25);
+    font-size: 0.78rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-photo-wrap { margin: 0 auto; }
+    .about-grid, .teaching-grid, .lab-grid, .contact-inner { grid-template-columns: 1fr; }
+    .research-grid { grid-template-columns: 1fr; }
+    .readings-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { justify-content: center; }
+    .hero-actions { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a id="home" href="#" class="nav-logo">Alex <span>Doboli</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#service">Professional Service</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a href="#presentations">Talks</a></li>
+    <li><a href="#readings">Readings</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <img src="photo.jpg" alt="Prof. Alex Doboli" class="hero-photo">
+      <div class="hero-dept">
+        Dept. of Electrical &amp; Computer Engineering<br>
+        Stony Brook University<br>
+        State University of New York
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">Professor · ECE · Stony Brook University</div>
+      <h1 class="hero-name">Alex Doboli,<br>Ph.D.</h1>
+      <p class="hero-title">
+        <strong>Professor</strong> · Dept. of ECE · Stony Brook University<br>
+        Also affiliated with <strong>SUNY Korea</strong>, Dept. of ECE
+      </p>
+      <p class="hero-bio">
+        My research spans Electronic Design Automation, Cyber-Physical and Embedded Systems, Human-Inspired Machine Learning, and methodologies for design innovation. I am interested in how humans and AI systems collaborate to solve complex, open-ended problems in engineering and science.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">170+</div><div class="stat-label">Publications</div></div>
+        <div class="stat"><div class="stat-num">17</div><div class="stat-label">Ph.D. Advised</div></div>
+        <div class="stat"><div class="stat-num">27</div><div class="stat-label">h-index</div></div>
+        <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Years at SBU</div></div>
+      </div>
+      <div class="hero-actions">
+        <a href="mailto:alex.doboli@stonybrook.edu" class="btn-primary">✉ Contact Me</a>
+        <a href="https://scholar.google.com/citations?user=uIRzMo8AAAAJ&hl=en" target="_blank" class="btn-outline">Google Scholar</a>
+        <a href="publications.html" class="btn-outline">Full Publication List</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Biography</h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>
+          Alex Doboli received his engineering degree in Computer Science and Engineering (valedictorian) from "Politehnica" University Timisoara, Romania in 1990, and was awarded the "Doctor" degree in Computers from the same institution in 1997. In 2000, he received his Ph.D. in Computer Engineering from the University of Cincinnati, Cincinnati, OH.
+        </p>
+        <p>
+          He served as junior faculty at "Politehnica" University Timisoara between 1991–1997. In Fall 2000, he joined the Department of Electrical and Computer Engineering at Stony Brook University, where he is now a Professor. He is also affiliated with SUNY Korea, Department of ECE.
+        </p>
+        <p>
+          Dr. Doboli's research has evolved from Electronic Design Automation (EDA) of analog and mixed-domain systems and Cyber-Physical embedded systems, toward methodologies and tools for design innovation, data-intensive design, and Cyber-Social systems and Human-Inspired Machine Learning. He has published over 170 papers in peer-reviewed journals and conference proceedings.
+        </p>
+        <p>
+          He co-authored with Dr. E. Currie the textbook <em>Introduction to Mixed-Signal, Embedded Design</em>, Springer, 2010. His h-index is 27 and i10-index is 64 (2023). He is a Senior IEEE Member, a Member of SigmaXi, Upsilon Pi Epsilon and Tau Beta Pi, and an ABET CAC Commissioner.
+        </p>
+      </div>
+      <div class="about-cards fade-in">
+        <div class="about-card">
+          <div class="about-card-icon">🏆</div>
+          <div>
+            <h4>IBM Partnership Award (2001)</h4>
+            <p>Awarded for outstanding research collaboration with IBM</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🥇</div>
+          <div>
+            <h4>Traian Lalescu Award (1987)</h4>
+            <p>Best student in mathematics, "Politehnica" University Timisoara</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">📚</div>
+          <div>
+            <h4>Textbook Author</h4>
+            <p><em>Introduction to Mixed-Signal, Embedded Design</em>, Springer, 2010 (co-authored with Dr. E. Currie)</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🎓</div>
+          <div>
+            <h4>Valedictorian · 1990</h4>
+            <p>Computer Science and Engineering, "Politehnica" University Timisoara, Romania</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔬</div>
+          <div>
+            <h4>ABET CAC Commissioner</h4>
+            <p>Vice-Chair of the IEEE Long Island Circuits and Systems Society</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="section-label">Research</div>
+    <h2 class="section-title">Research Interests</h2>
+    <p class="section-subtitle">My work spans from Electronic Design Automation to Human-Inspired Machine Learning, with a unifying focus on how complex systems — human and artificial — solve open-ended problems.</p>
+    <div class="research-grid">
+      <div class="research-card fade-in">
+        <div class="research-card-icon">🧠</div>
+        <h3>Human-Inspired Machine Learning</h3>
+        <p>Modeling of dialog, problem solving, cognitive activities, emotions, social interactions, and knowledge representations. Developing AI systems inspired by how humans collaborate and innovate.</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-card-icon">💡</div>
+        <h3>Innovation &amp; Creativity in Design</h3>
+        <p>Metrics to capture design innovation and creativity, innovation-oriented design methodologies, design taxonomies, and automated design for innovation in electronic systems.</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-card-icon">⚙️</div>
+        <h3>EDA for Analog &amp; Mixed-Signal Systems</h3>
+        <p>System sizing through optimization, automated topology synthesis, synthesis from VHDL-AMS specifications, circuit modeling and simulation, and reconfigurable ADCs.</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-card-icon">🌐</div>
+        <h3>Cyber-Physical &amp; Embedded Systems</h3>
+        <p>Specification and optimization of massively distributed systems, centralized and decentralized decision making, hardware/software co-design, and sensing design for dependable systems.</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-card-icon">🤝</div>
+        <h3>Cyber-Social Systems &amp; Teams</h3>
+        <p>Integrating IoT with human behavior in teams, using speech data to characterize team effectiveness, hybrid human-agent collaboration, and agentic AI for team problem solving.</p>
+      </div>
+      <div class="research-card fade-in">
+        <div class="research-card-icon">📊</div>
+        <h3>Data-Intensive Design</h3>
+        <p>Methodologies for data-driven design innovation, community-level idea flow, creative problem solving in small groups, and evolutionary models for open-ended problem solving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="section-label">Publications</div>
+    <h2 class="section-title">Selected Recent Publications</h2>
+    <p class="section-subtitle">Over 170 peer-reviewed publications spanning journals, conference proceedings, books, and book chapters.</p>
+
+    <div class="pub-recent">
+      <div class="pub-item fade-in">
+        <h4>How Deep is Your Art: An Experimental Study on the Limits of Artistic Understanding in a Single-Task, Single-Modality Neural Network</h4>
+        <p>M. Zahedi, N. Gholamrezaei, A. Doboli</p>
+        <p class="pub-venue">PLOS ONE, accepted June 2024</p>
+      </div>
+      <div class="pub-item fade-in">
+        <h4>A Framework and a Theoretical Model to Integrate Internet-of-Things with Human Behavior in Teams</h4>
+        <p>A. Doboli</p>
+        <p class="pub-venue">IEEE 3rd Conference on Information Technology and Data Science (CITDS), August 2024</p>
+      </div>
+      <div class="pub-item fade-in">
+        <h4>Using Speech Data to Automatically Characterize Team Effectiveness to Optimize Power Distribution in Internet-of-Things Applications</h4>
+        <p>G. Villuri, A. Doboli</p>
+        <p class="pub-venue">IEEE 3rd Conference on Information Technology and Data Science (CITDS), August 2024</p>
+      </div>
+      <div class="pub-item fade-in">
+        <h4>Studying Consensus and Disagreement during Problem Solving in Teams through Learning and Response Generation Agents Model</h4>
+        <p>A. Doboli, D. Curiac</p>
+        <p class="pub-venue">Mathematics, MDPI, June 2023</p>
+      </div>
+      <div class="pub-item fade-in">
+        <h4>Understanding the Significance of Mid-Tier Research Teams in Idea Flow through a Community</h4>
+        <p>X. Liu, A. Doboli, S. Doboli</p>
+        <p class="pub-venue">IEEE Transactions on Computational Social Systems, October 2022</p>
+      </div>
+      <div class="pub-item fade-in">
+        <h4>Combining Informetrics and Trend Analysis to Understand Past and Current Directions in Electronic Design Automation</h4>
+        <p>C. Curiac, A. Doboli</p>
+        <p class="pub-venue">Scientometrics, Springer, August 2022</p>
+      </div>
+    </div>
+
+    <div class="pub-links">
+      <a href="publications.html" class="pub-link-btn primary">📄 Full Publication List</a>
+      <a href="https://scholar.google.com/citations?user=uIRzMo8AAAAJ&hl=en" target="_blank" class="pub-link-btn secondary">🎓 Google Scholar Profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <div class="container">
+    <div class="section-label">Teaching</div>
+    <h2 class="section-title">Courses</h2>
+    <p class="section-subtitle">Teaching at both undergraduate and graduate levels, covering programming fundamentals, data structures, VLSI design, and machine learning for engineering applications.</p>
+    <div class="teaching-grid">
+      <div class="teaching-card fade-in">
+        <div class="teaching-level">Undergraduate Courses</div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/ESE124.pdf" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 124</a></span>
+          <span class="course-name">Programming Fundamentals (C)</span>
+          <span class="course-semester">Spring</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/ESE224.pdf" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 224</a></span>
+          <span class="course-name">Data Structures and Algorithms (C++)</span>
+          <span class="course-semester">Spring</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/ESE326.pdf" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 326</a></span>
+          <span class="course-name">Fundamental Algorithms for Automated Electronic Design</span>
+          <span class="course-semester">Spring</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/ESE327.pdf" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 327</a></span>
+          <span class="course-name">Fundamental Algorithms for Machine Learning</span>
+          <span class="course-semester">Fall</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/ESE366.html" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 366</a></span>
+          <span class="course-name">Design using Mixed-Signal Programmable SoCs</span>
+          <span class="course-semester">Fall</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code">ESE 440/441</span>
+          <span class="course-name">Senior Design Project</span>
+          <span class="course-semester">Year</span>
+        </div>
+      </div>
+      <div class="teaching-card fade-in">
+        <div class="teaching-level">Graduate Courses</div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/556/ese556_2006.htm" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 556</a></span>
+          <span class="course-name">VLSI Physical and Logic Level Design Automation</span>
+          <span class="course-semester">Spring</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/566/ese566_2007.htm" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 566</a></span>
+          <span class="course-name">Hardware-Software Co-Design of Embedded Systems</span>
+          <span class="course-semester">Fall</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/ESE589.pdf" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 589</a></span>
+          <span class="course-name">Learning Systems for Engineering Applications</span>
+          <span class="course-semester">Fall</span>
+        </div>
+        <div class="teaching-course">
+          <span class="course-code"><a href="http://www.ece.stonybrook.edu/~adoboli/670/ese670.htm" target="_blank" style="color:var(--accent);text-decoration:none;">ESE 670</a></span>
+          <span class="course-name">Research Topics in EE/CE</span>
+          <span class="course-semester">Variable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROFESSIONAL SERVICE -->
+<section id="service">
+  <div class="container">
+    <div class="section-label">Service</div>
+    <h2 class="section-title">Professional Service</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+
+      <div style="display:flex;flex-direction:column;gap:0.8rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.2rem;">Recent (2020–2023)</div>
+
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--accent);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">Program Chair</strong><br>
+          <a href="https://ieee-ises.org/2022/" target="_blank" style="color:var(--accent);">8th IEEE International Symposium on Smart Electronic Systems (IEEE-iSES)</a>, 2022
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--accent);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">EDA Track Chair</strong><br>
+          <a href="http://vlsid.org/" target="_blank" style="color:var(--accent);">International Conference on VLSI Design and 21st International Conference on Embedded Systems (VLSID2022)</a>, 2022
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--accent);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">TPC Member</strong><br>
+          <a href="http://www.iccad.com/" target="_blank" style="color:var(--accent);">International Conference on Computer-Aided Design (ICCAD)</a>, 2022, 2023
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--accent);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">TPC Member</strong><br>
+          International Conference on Synthesis, Modeling, Analysis and Simulation Methods and Applications to Circuit Design (SMACD), 2020–2022
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--accent);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">TPC Member</strong><br>
+          <a href="http://www.glsvlsi.org/" target="_blank" style="color:var(--accent);">IEEE GLSVLSI Conference</a>, 2022, 2023
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0.8rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.2rem;">Earlier Service (2002–2013)</div>
+
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--navy-mid);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">Associate Editor</strong><br>
+          <a href="http://www.elsevier.com/wps/find/journaldescription.cws_home/505653/description#" target="_blank" style="color:var(--accent);">Integration, the VLSI Journal</a> (Elsevier)
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--navy-mid);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">Track Chair</strong><br>
+          <a href="http://www.ieee-socc.org/" target="_blank" style="color:var(--accent);">IEEE SOCC</a>, 2010–2013 · <a href="http://www.iccad.com/" target="_blank" style="color:var(--accent);">ICCAD</a>, 2012 · <a href="http://www.date-conference.com/" target="_blank" style="color:var(--accent);">DATE 2008</a>, Munich
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--navy-mid);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">TPC Member</strong><br>
+          ICCAD (2011–2013) · DATE (2002–2011) · <a href="http://www.ieee-socc.org/" target="_blank" style="color:var(--accent);">IEEE SOCC</a> (2006–2013) · <a href="http://www.see.ed.ac.uk/~ahs2008" target="_blank" style="color:var(--accent);">NASA/EDA AHS</a> (2008–2013) · <a href="http://ieeesyscon.org/" target="_blank" style="color:var(--accent);">IEEE SysCon</a> (2013)
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--navy-mid);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">TPC Member</strong><br>
+          <a href="http://www.ised2010.org/" target="_blank" style="color:var(--accent);">ISED</a> (2010) · <a href="http://uni-obuda.hu/conferences/saci2009/" target="_blank" style="color:var(--accent);">SACI</a> (2009–2013) · <a href="http://rose.ieee-ims.org/" target="_blank" style="color:var(--accent);">ROSE</a> (2008–2013) · <a href="http://ace.ucv.ro/sintes13/" target="_blank" style="color:var(--accent);">SINTES 13</a> (2005, 2007) · <a href="http://conti.ac.upt.ro/2008/conti2008/index.php" target="_blank" style="color:var(--accent);">ConTi</a> (2006–2010)
+        </div>
+        <div style="background:var(--section-bg);border-radius:10px;padding:1rem 1.2rem;border:1px solid var(--border);border-left:3px solid var(--navy-mid);font-size:0.86rem;color:var(--text-mid);line-height:1.6;">
+          <strong style="color:var(--navy);">Other</strong><br>
+          ICCCN TPC Member (2006, 2007) · IEEE BMAS Publicity Chair &amp; TPC Member (2002) · IEEE Symposium on Signal Processing and Information Technology, Sarajevo (2008)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab">
+  <div class="container">
+    <div class="section-label">Laboratory</div>
+    <h2 class="section-title">Mixed-Domain Embedded Systems Lab</h2>
+    <p class="section-subtitle">The lab focuses on embedded systems, human-inspired machine learning, and team dynamics. Dr. Doboli has advised 17 Ph.D. and 12 M.S. graduates.</p>
+    <div class="lab-grid">
+      <div class="lab-section fade-in">
+        <h3>Current Members</h3>
+        <div class="lab-member">
+          <div class="member-dot"></div>
+          <div>
+            <div class="member-name">G. Villuri</div>
+            <div class="member-info">Ph.D. Student</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot"></div>
+          <div>
+            <div class="member-name">H. Shaik</div>
+            <div class="member-info">Ph.D. Student</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot"></div>
+          <div>
+            <div class="member-name">S. Ahir</div>
+            <div class="member-info">Ph.D. Student</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot"></div>
+          <div>
+            <div class="member-name">B. El Jamal</div>
+            <div class="member-info">Ph.D. Student (co-advised with Prof. W. Tang)</div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-section fade-in">
+        <h3>Notable Alumni</h3>
+        <div class="lab-member">
+          <div class="member-dot alumni"></div>
+          <div>
+            <div class="member-name">R. Duke</div>
+            <div class="member-info">Ph.D., Dec 2023 — NYIT</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot alumni"></div>
+          <div>
+            <div class="member-name">J. Agujiobi</div>
+            <div class="member-info">Ph.D., 2020</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot alumni"></div>
+          <div>
+            <div class="member-name">X. Liu</div>
+            <div class="member-info">Ph.D., 2017 — LinkedIn</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot alumni"></div>
+          <div>
+            <div class="member-name">H. Li</div>
+            <div class="member-info">Ph.D., 2017 — Facebook/Meta</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot alumni"></div>
+          <div>
+            <div class="member-name">A. Umbarkar</div>
+            <div class="member-info">Ph.D., 2014 — IBM Austin</div>
+          </div>
+        </div>
+        <div class="lab-member">
+          <div class="member-dot alumni"></div>
+          <div>
+            <div class="member-name">Y. Ji</div>
+            <div class="member-info">M.S., 2013 — Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATIONS -->
+<section id="presentations">
+  <div class="container">
+    <div class="section-label">Talks</div>
+    <h2 class="section-title">Presentations &amp; Talks</h2>
+    <p class="section-subtitle">International presentations at leading IEEE conferences, invited talks, and DARPA review meetings.</p>
+    <div class="presentations-list">
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>SMACD Conference, Sevilla, Spain, September 2012</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type poster">Poster</span>
+        <p>Design Automation Conference, San Francisco, June 2012</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>AHS Conference, Germany, May 2012</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>IEEE Systems Conference, Vancouver, 2012</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>Design, Automation and Test in Europe Conference, Dresden, Germany, 2010</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>Design, Automation and Test in Europe Conference, Grenoble, France, 2009</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type invited">Invited</span>
+        <p>IBM, Fishkill, June 2004</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>ISCAS, Vancouver, May 23–29, 2004</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>Design, Automation and Test in Europe Conference, Paris, February 2004</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>21st International Conference on Computer Design (ICCD), San Jose, October 2003</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>Forum on Specification and Design Languages (FDL), Frankfurt, September 2003</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type invited">Invited</span>
+        <p>IBM, Fishkill, January 2002</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type">Talk</span>
+        <p>Design Automation Conference, Las Vegas, June 2001</p>
+      </div>
+      <div class="presentation-item fade-in">
+        <span class="pres-type invited">Invited</span>
+        <p>University of Cincinnati, June 26, 2001</p>
+      </div>
+    </div>
+    <br>
+    <a href="presentations.html" class="pub-link-btn primary" style="display:inline-flex;">📋 Full Presentations List</a>
+  </div>
+</section>
+
+<!-- READINGS -->
+<section id="readings">
+  <div class="container">
+    <div class="section-label">Recent Readings</div>
+    <h2 class="section-title">My Reading List</h2>
+    <p class="section-subtitle">A curated selection of books across history, science, philosophy, and literature that have shaped my thinking.</p>
+    <div class="readings-grid">
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#8e44ad;display:block;margin-bottom:0.15rem;">★★★☆☆</span>
+        <strong>J. Didion</strong>Salvador
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#2980b9;display:block;margin-bottom:0.15rem;">★★★★☆</span>
+        <strong>A. Kershenbaum</strong>The Zoologist's Guide to the Galaxy
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#e67e22;display:block;margin-bottom:0.15rem;">★★☆☆☆</span>
+        <strong>S. Wolfram</strong>What is ChatGPT
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#8e44ad;display:block;margin-bottom:0.15rem;">★★★☆☆</span>
+        <strong>J. Bridle</strong>Ways of Being. Animals, Plants, Machines
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#2980b9;display:block;margin-bottom:0.15rem;">★★★★☆</span>
+        <strong>N. Gogol</strong>Dead Souls
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#8e44ad;display:block;margin-bottom:0.15rem;">★★★☆☆</span>
+        <strong>A. Sen</strong>Identity and Violence
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#2980b9;display:block;margin-bottom:0.15rem;">★★★★☆</span>
+        <strong>T. Friedman</strong>From Beirut to Jerusalem
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#2980b9;display:block;margin-bottom:0.15rem;">★★★★☆</span>
+        <strong>O. Wilde</strong>Picture of Dorian Gray
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#2980b9;display:block;margin-bottom:0.15rem;">★★★★☆</span>
+        <strong>M. Pigliucci</strong>How to be a Stoic
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#2980b9;display:block;margin-bottom:0.15rem;">★★★★☆</span>
+        <strong>I. Asimov</strong>I, Robot
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#27ae60;display:block;margin-bottom:0.15rem;">★★★★★</span>
+        <strong>S. Lem</strong>Solaris
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#8e44ad;display:block;margin-bottom:0.15rem;">★★★☆☆</span>
+        <strong>Y. Noah Harari</strong>Sapiens
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#e67e22;display:block;margin-bottom:0.15rem;">★★☆☆☆</span>
+        <strong>R. Feynman</strong>The Pleasure of Finding Things Out
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#8e44ad;display:block;margin-bottom:0.15rem;">★★★☆☆</span>
+        <strong>S. Nasar</strong>A Beautiful Mind
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#8e44ad;display:block;margin-bottom:0.15rem;">★★★☆☆</span>
+        <strong>S. Strogatz</strong>Sync: The Emerging Science of Spontaneous Order
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#2980b9;display:block;margin-bottom:0.15rem;">★★★★☆</span>
+        <strong>F. Gilot & C. Lake</strong>Life with Picasso
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#8e44ad;display:block;margin-bottom:0.15rem;">★★★☆☆</span>
+        <strong>D. J. Watts</strong>Six Degrees. The Science of a Connected Age
+      </div>
+      <div class="reading-item fade-in">
+        <span style="font-size:0.78rem;color:#e67e22;display:block;margin-bottom:0.15rem;">★★☆☆☆</span>
+        <strong>A. Beevor</strong>The Fall of Berlin
+      </div>
+    </div>
+    <br>
+    <a href="readings.html" class="pub-link-btn primary" style="display:inline-flex;margin-top:1rem;">📚 Full Reading List</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Open to research collaborations, graduate student inquiries, and professional correspondence.</p>
+      </div>
+      <div class="contact-details fade-in">
+        <div class="contact-row">
+          <strong>Email</strong>
+          <a href="mailto:alex.doboli@stonybrook.edu">alex.doboli@stonybrook.edu</a>
+        </div>
+        <div class="contact-row">
+          <strong>Phone</strong>
+          <span>+1 (631) 632-1611</span>
+        </div>
+        <div class="contact-row">
+          <strong>Fax</strong>
+          <span>+1 (631) 632-8494</span>
+        </div>
+        <div class="contact-row">
+          <strong>Address</strong>
+          <span>Dept. of ECE, Stony Brook University<br>Stony Brook, NY 11794-2350</span>
+        </div>
+        <div class="contact-row">
+          <strong>Scholar</strong>
+          <a href="https://scholar.google.com/citations?user=uIRzMo8AAAAJ&hl=en" target="_blank">Google Scholar Profile →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Alex Doboli, Ph.D. · Professor, Dept. of Electrical and Computer Engineering · Stony Brook University</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : 'rgba(255,255,255,0.65)';
+    });
+  });
+</script>
+</body>
+</html>

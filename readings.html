@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading List — Alex Doboli, Ph.D.</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  
+  :root {
+    --navy: #0d1f3c; --navy-mid: #1a3158; --accent: #8b0000;
+    --accent-soft: #b33030; --gold: #c9a84c; --cream: #faf8f5;
+    --white: #ffffff; --text: #1a1a2a; --text-mid: #444460;
+    --text-light: #888899; --border: #e0dbd4; --section-bg: #f4f1ec;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family: "Inter", sans-serif; background: var(--cream); color: var(--text); line-height: 1.75; }
+
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(13,31,60,0.97); backdrop-filter: blur(12px);
+    height: 58px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { font-family: "EB Garamond", serif; font-size: 1.05rem; color: white !important; letter-spacing: 0.03em; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.78rem;
+    font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links li { all: unset; display: flex; align-items: center; }
+
+  .page-hero {
+    background: var(--navy); padding: 5rem 2rem 3rem;
+    text-align: center; margin-top: 58px;
+    border-bottom: 3px solid var(--accent);
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ""; position: absolute; top:-150px; right:-100px;
+    width:400px; height:400px;
+    background: radial-gradient(circle, rgba(139,0,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-hero-label {
+    font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .page-hero h1 {
+    font-family: "EB Garamond", serif; font-size: clamp(2rem, 4vw, 3rem);
+    color: white; line-height: 1.2; margin-bottom: 0.6rem;
+  }
+  .page-hero p { color: rgba(255,255,255,0.5); font-size: 0.9rem; max-width: 550px; margin: 0 auto; }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.5rem; color: var(--gold); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500; transition: gap 0.2s;
+  }
+  .back-link:hover { gap: 0.7rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .main-content { padding: 3rem 0 5rem; }
+
+  /* Filters */
+  .filter-bar {
+    display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; align-items: center;
+  }
+  .filter-label {
+    font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light);
+    margin-right: 0.5rem;
+  }
+  .filter-btn {
+    padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.78rem;
+    font-weight: 500; cursor: pointer; border: 1.5px solid var(--border);
+    background: var(--white); color: var(--text-mid); transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--navy); color: white; border-color: var(--navy);
+  }
+  .filter-btn.f5.active { background: #2e7d32; border-color: #2e7d32; }
+  .filter-btn.f4.active { background: #1565c0; border-color: #1565c0; }
+  .filter-btn.f3.active { background: #6a1b9a; border-color: #6a1b9a; }
+  .filter-btn.f2.active { background: #e65100; border-color: #e65100; }
+  .filter-btn.f1.active { background: var(--accent); border-color: var(--accent); }
+
+  /* Grid */
+  .readings-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem;
+  }
+
+  .reading-card {
+    background: var(--white); border-radius: 10px;
+    padding: 1.1rem 1.2rem; border: 1px solid var(--border);
+    transition: all 0.25s; display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .reading-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .reading-card.hidden { display: none; }
+
+  .r-rating { font-size: 0.85rem; }
+
+  .r5 .r-rating { color: #2e7d32; }
+  .r4 .r-rating { color: #1565c0; }
+  .r3 .r-rating { color: #6a1b9a; }
+  .r2 .r-rating { color: #e65100; }
+  .r1 .r-rating { color: var(--accent); }
+
+  .r-title {
+    font-size: 0.87rem; font-weight: 600; color: var(--navy);
+    font-style: italic; line-height: 1.35;
+  }
+  .r-author { font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem; }
+
+  footer {
+    background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center; padding: 1.5rem;
+    color: rgba(255,255,255,0.25); font-size: 0.78rem;
+  }
+
+  #home{
+    text-decoration:none;
+  }
+
+  @media (max-width: 900px) {
+    .readings-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a id="home" href="index.html" class="nav-logo">Alex <span>Doboli</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#research">Research</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="index.html#teaching">Teaching</a></li>
+    <li><a href="index.html#service">Professional Service</a></li>
+    <li><a href="index.html#lab">Lab</a></li>
+    <li><a href="presentations.html">Talks</a></li>
+    <li><a href="readings.html">Readings</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-label">Books & Literature</div>
+  <h1>My Reading List</h1>
+  <p>115 books across history, science, philosophy, and literature — with personal ratings.</p>
+  <a href="index.html" class="back-link">← Back to Homepage</a>
+</div>
+
+<div class="container main-content">
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter by rating:</span>
+    <button class="filter-btn active" onclick="filterBooks('all')">All (115)</button>
+    <button class="filter-btn f5" onclick="filterBooks(5)">★★★★★ Excellent</button>
+    <button class="filter-btn f4" onclick="filterBooks(4)">★★★★☆ Very Good</button>
+    <button class="filter-btn f3" onclick="filterBooks(3)">★★★☆☆ Good</button>
+    <button class="filter-btn f2" onclick="filterBooks(2)">★★☆☆☆ Fair</button>
+    <button class="filter-btn f1" onclick="filterBooks(1)">★☆☆☆☆ Weak</button>
+  </div>
+
+  <div class="readings-grid" id="grid">
+    
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Salvador</div>
+      <div class="r-author">J. Didion</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Because our fathers lied</div>
+      <div class="r-author">C. McNamara</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The Zoologist's Guide to the Galaxy</div>
+      <div class="r-author">A. Kershenbaum</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">What is ChatGPT</div>
+      <div class="r-author">S. Wolfram</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Miami</div>
+      <div class="r-author">J. Didion</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">A (Very) Short History of Life on Earth</div>
+      <div class="r-author">H. Gee</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Common sense, the Turing test, and the quest for real AI</div>
+      <div class="r-author">V. Levesque</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Beyond the steppe frontier. A history of the Sino-Russion border</div>
+      <div class="r-author">S. Urbansky</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Ways of being. Animals, plants, machines: the search for a planetary intelligence</div>
+      <div class="r-author">J. Bridle</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Dead Souls</div>
+      <div class="r-author">N. Gogol</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Identity and violence</div>
+      <div class="r-author">A. Sen</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">From Beirut to Jerusalem</div>
+      <div class="r-author">T. Friedman</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Burning of vanities</div>
+      <div class="r-author">D. Seward</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The occupation trilogy</div>
+      <div class="r-author">P. Modian</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">At the center of all beauty</div>
+      <div class="r-author">F. Johnson</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Picture of Dorian Gray</div>
+      <div class="r-author">O. Wilde</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">How to be a stoic</div>
+      <div class="r-author">M. Pigliucci</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Is this anything?</div>
+      <div class="r-author">J. Seinfeld</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The white album</div>
+      <div class="r-author">J. Didion</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">I, Robot</div>
+      <div class="r-author">I. Asimov</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The greek revolution</div>
+      <div class="r-author">M. Mazower</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Dante</div>
+      <div class="r-author">M. Santagata</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">It was all a dream. Biggie and the world that made him</div>
+      <div class="r-author">J. Tinsley</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The twilight world</div>
+      <div class="r-author">W. Herzog</div>
+    </div>
+    <div class="reading-card r5">
+      <div class="r-rating"><span class="stars" data-rating="5">★★★★★</span></div>
+      <div class="r-title">Solaris</div>
+      <div class="r-author">S. Lem</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The memories of count Witte</div>
+      <div class="r-author">S. Witte</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The love of learning</div>
+      <div class="r-author">M. Mooney</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Towards the light in the chapel</div>
+      <div class="r-author">M. Rothko</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">My European family</div>
+      <div class="r-author">K. Bojs</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The quest for freedom. A life of Alexander Kerensky. The Russian unicorn</div>
+      <div class="r-author">P. A. Thompson</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The best thing in life</div>
+      <div class="r-author">T. Hurka</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Impossible languages</div>
+      <div class="r-author">A. Moro</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Berlin Alexanderplatz</div>
+      <div class="r-author">A. Doblin</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">A chill in the air. An Italian War Diary, 1939-1940</div>
+      <div class="r-author">I. Origo</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Kasebier takes Berlin</div>
+      <div class="r-author">G. Tergitt</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">How the Beatles knew</div>
+      <div class="r-author">I. Niccolini</div>
+    </div>
+    <div class="reading-card r5">
+      <div class="r-rating"><span class="stars" data-rating="5">★★★★★</span></div>
+      <div class="r-title">Mere Christianity</div>
+      <div class="r-author">C. S. Lewis</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Pogrom. Kishinev and the tilt of history</div>
+      <div class="r-author">S. Zipper</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Open veins of Latin America</div>
+      <div class="r-author">E. Galeano</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">A beginner's guide to America</div>
+      <div class="r-author">R. Hakakian</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Eight days in May</div>
+      <div class="r-author">V. Ullrich</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Painting by numbers. Data-driven histories of nineteenth-century art</div>
+      <div class="r-author">D. Greenwald</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The rise and fall of ancient Egypt</div>
+      <div class="r-author">T. Wilkinson</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Sapiens</div>
+      <div class="r-author">Y. Noah Harari</div>
+    </div>
+    <div class="reading-card r5">
+      <div class="r-rating"><span class="stars" data-rating="5">★★★★★</span></div>
+      <div class="r-title">How literatures begin. A global history</div>
+      <div class="r-author">J. Lande and D. Feeney</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Stakeholder capitalism</div>
+      <div class="r-author">K. Schwab</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Something like an autobiagraphy</div>
+      <div class="r-author">A. Kurosawa</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">My art, my life</div>
+      <div class="r-author">D. Rivera</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The artist in the machine</div>
+      <div class="r-author">A. Miller</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Madhouse at the end of the Earth</div>
+      <div class="r-author">J. Sancton</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Quiet American</div>
+      <div class="r-author">G. Greene</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Girl with pearl earring</div>
+      <div class="r-author">T. Chevalier</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Big Rus & Me</div>
+      <div class="r-author">T. Russert</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Washington's Crossing</div>
+      <div class="r-author">D. H. Fisher</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Memoirs</div>
+      <div class="r-author">E. Teller</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Living History</div>
+      <div class="r-author">H. R. Clinton</div>
+    </div>
+    <div class="reading-card r5">
+      <div class="r-rating"><span class="stars" data-rating="5">★★★★★</span></div>
+      <div class="r-title">Citizens. A Chronicle of the French Revolution</div>
+      <div class="r-author">S. Schama</div>
+    </div>
+    <div class="reading-card r1">
+      <div class="r-rating"><span class="stars" data-rating="1">★☆☆☆☆</span></div>
+      <div class="r-title">Hollywood Animal</div>
+      <div class="r-author">J. Eszterhas</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Tesla. Man out of Time</div>
+      <div class="r-author">M. Cheney</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Gora</div>
+      <div class="r-author">Tagore</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Franco-Prussian War. The German Conquest of France in 1870-1871.</div>
+      <div class="r-author">G. Wawro</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Paris 1919. Six Months that Changed the World</div>
+      <div class="r-author">M. Macmillan</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Fateless</div>
+      <div class="r-author">I. Kertesz</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">A Beautiful Mind</div>
+      <div class="r-author">S. Nasar</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Epic of New York City</div>
+      <div class="r-author">E.R. Ellis</div>
+    </div>
+    <div class="reading-card r1">
+      <div class="r-rating"><span class="stars" data-rating="1">★☆☆☆☆</span></div>
+      <div class="r-title">The Gurkhas</div>
+      <div class="r-author">J. Parker</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Punic Wars</div>
+      <div class="r-author">J. Goldsworthy</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Japanese Experience</div>
+      <div class="r-author">W. G. Beasley</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Pleasure of Finding Things Out</div>
+      <div class="r-author">R. Feynman</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Fall of Berlin</div>
+      <div class="r-author">A. Beevor</div>
+    </div>
+    <div class="reading-card r1">
+      <div class="r-rating"><span class="stars" data-rating="1">★☆☆☆☆</span></div>
+      <div class="r-title">Politice</div>
+      <div class="r-author">H. R. Patapievici</div>
+    </div>
+    <div class="reading-card r1">
+      <div class="r-rating"><span class="stars" data-rating="1">★☆☆☆☆</span></div>
+      <div class="r-title">Amintiri din Pribegie</div>
+      <div class="r-author">N. Djuvara</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Scotland. The story of a nation</div>
+      <div class="r-author">M. Magnusson</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Sync: The Emerging Science of SpontaneousOrder</div>
+      <div class="r-author">S. Strogatz</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Life with Picasso</div>
+      <div class="r-author">F. Gilot and C. Lake</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Six Degrees. The Science of a Connected 
+		Age</div>
+      <div class="r-author">D. J. Watts</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">No More Vietnams</div>
+      <div class="r-author">R. Nixon</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Final Days</div>
+      <div class="r-author">B. Woodward, C. Bernstein</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Mighty & The Almighty</div>
+      <div class="r-author">M. Albright</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The Last Temptation of Christ</div>
+      <div class="r-author">N. Kazantzakis</div>
+    </div>
+    <div class="reading-card r5">
+      <div class="r-rating"><span class="stars" data-rating="5">★★★★★</span></div>
+      <div class="r-title">The first American. The Life and Times of 
+		Benjamin Franklin</div>
+      <div class="r-author">H. W. Brands</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Hungarians. A Thousand Years of Victory 
+		in Defeat</div>
+      <div class="r-author">P. Lendvai</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Last Lion. Winston Spencer Churchill</div>
+      <div class="r-author">W. Manchester</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Slaugther House-Five</div>
+      <div class="r-author">K. Vonnegut</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Blind Watchmaker</div>
+      <div class="r-author">R. Dawkins</div>
+    </div>
+    <div class="reading-card r5">
+      <div class="r-rating"><span class="stars" data-rating="5">★★★★★</span></div>
+      <div class="r-title">Twelve Lives</div>
+      <div class="r-author">Plutarch</div>
+    </div>
+    <div class="reading-card r1">
+      <div class="r-rating"><span class="stars" data-rating="1">★☆☆☆☆</span></div>
+      <div class="r-title">Serpico</div>
+      <div class="r-author">P. Maas</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">In Retrospect. The Tragedy and lessons of Vietnam</div>
+      <div class="r-author">R. McNamara</div>
+    </div>
+    <div class="reading-card r1">
+      <div class="r-rating"><span class="stars" data-rating="1">★☆☆☆☆</span></div>
+      <div class="r-title">Elvis and Me</div>
+      <div class="r-author">P. Beaulieu Presley</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">One Day in the Life of Ivan Denisovich</div>
+      <div class="r-author">A. Solzhenitsyn</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">We Reach the Moon</div>
+      <div class="r-author">J. Noble Wilford</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Sifting Information Out of the Data Ocean. The Haystack Syndrome;</div>
+      <div class="r-author">E. M. Goldratt</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Quiet Strength</div>
+      <div class="r-author">T. Dungy</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Drunkard's Walk. How Randomness Rules Our Lives</div>
+      <div class="r-author">L. Mlodinow</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Prisoner's Dilemma. John von Neumann, Game Theory, and the Puzzle of the Bomb;</div>
+      <div class="r-author">W. Poundstone</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Simplexity. Why Simple Things become Complex (and how Complex Things can be made simple)</div>
+      <div class="r-author">J. Kluger</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Seeing What's Next. Using the Theories of Innovations to Predict Industry Change</div>
+      <div class="r-author">C. Christensen, S. Anthony, E. Roth</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Outliers. The Story of Success</div>
+      <div class="r-author">M. Gladwell</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The predictioneer's Game. Using the Logic of Brazen Self-Interest to See and Shape the Future</div>
+      <div class="r-author">B. Bueno de Mesquita</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">J. Fodor, M. Piatelli-Palmarini" What Darwin Got Wrong</div>
+      <div class="r-author"></div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">D'Arcy Thompson," On Growth and Form</div>
+      <div class="r-author"></div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">Signs of Life, How Complexity pervades Biology</div>
+      <div class="r-author">R. Sole, B. Goodwin</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Essence of Creativity. A Guide to Tackling Difficult Problems</div>
+      <div class="r-author">S. H. Kim</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Final Days</div>
+      <div class="r-author">B. Woodward, C. Bernstein</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">A History of the Habsburg Empire</div>
+      <div class="r-author">A. Kann</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">The Goal</div>
+      <div class="r-author">E. Goldratt</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The Structure of Scientific Revolutions</div>
+      <div class="r-author">T. Kuhn</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The Origins of Order</div>
+      <div class="r-author">S. Kaufmann</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">The Wisdom of Crowds</div>
+      <div class="r-author">J. Surowiecki</div>
+    </div>
+    <div class="reading-card r4">
+      <div class="r-rating"><span class="stars" data-rating="4">★★★★☆</span></div>
+      <div class="r-title">Men at War</div>
+      <div class="r-author">E. Hemingway</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Medici Effect</div>
+      <div class="r-author">F. Johansson</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Strategy of Conflict</div>
+      <div class="r-author">T. Schelling</div>
+    </div>
+    <div class="reading-card r3">
+      <div class="r-rating"><span class="stars" data-rating="3">★★★☆☆</span></div>
+      <div class="r-title">The Balkans</div>
+      <div class="r-author">M. Glenny</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Gaudi</div>
+      <div class="r-author">G. Van Hensbergen</div>
+    </div>
+    <div class="reading-card r2">
+      <div class="r-rating"><span class="stars" data-rating="2">★★☆☆☆</span></div>
+      <div class="r-title">Open</div>
+      <div class="r-author">A. Agassi</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Alex Doboli, Ph.D. · Professor, Dept. of Electrical and Computer Engineering · Stony Brook University</p>
+</footer>
+
+<script>
+function filterBooks(rating) {
+  const cards = document.querySelectorAll('.reading-card');
+  const btns = document.querySelectorAll('.filter-btn');
+  btns.forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  cards.forEach(card => {
+    if (rating === 'all') {
+      card.classList.remove('hidden');
+    } else {
+      const r = parseInt(card.querySelector('.stars').dataset.rating);
+      if (r === rating) card.classList.remove('hidden');
+      else card.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>
